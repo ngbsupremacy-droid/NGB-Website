@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NGB 手机壳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--BODY-->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="#home" id="logo"></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#home" data-nav="home">首页</a>
+      <a href="#products" data-nav="products">全部商品</a>
+    </nav>
+    <a class="cart-link" href="#cart" data-nav="cart">购物车 <span class="cart-count" id="cart-count">0</span></a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p id="footer-name"></p>
+    <p id="footer-contact"></p>
+    <p class="muted">本页商品、价格和参数均为示例，用于演示网站效果。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!--/BODY-->
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
