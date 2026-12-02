@@ -15,7 +15,7 @@ window.SHOP = {
 
 /*
   每个颜色系列的字段：
-  key      对应 listings.js 里的分组，格式是「系列|亚马逊上的颜色名」，不要改
+  key      对应 listings.js 里的分组，格式是「glitter|亚马逊上的颜色名」，不要改
   name     网站上显示的名称
   featured 是否显示在首页
   tint     示意图的壳身底色
@@ -48,22 +48,4 @@ window.DESIGNS = [
   { key: "glitter|Purple", name: "Purple",
     tint: "#ece2ff", glitter: ["#9a6cf0", "#c9b3ff", "#ffffff"], shape: "dot",
     desc: "All-purple liquid glitter." },
-  { key: "magsafe|Rose Gold", name: "Rose Gold MagSafe",
-    tint: "#ffe3da", glitter: ["#e8927c", "#f7c9a8", "#ffd9c9"], shape: "star",
-    desc: "Our rose gold liquid glitter in a magnetic, MagSafe compatible case." },
-  { key: "magsafe|Purple", name: "Purple MagSafe",
-    tint: "#ece2ff", glitter: ["#9a6cf0", "#c9b3ff", "#ffffff"], shape: "dot",
-    desc: "Purple liquid glitter in a magnetic, MagSafe compatible case." },
-  { key: "magsafe|Clear", name: "Clear MagSafe",
-    tint: "#f1f4f8", glitter: ["#ffffff", "#cfd8e6", "#b9c6da"], shape: "star",
-    desc: "Clear liquid glitter in a magnetic, MagSafe compatible case." },
-  { key: "magsafe|Purple Butterfly", name: "Purple Butterfly MagSafe",
-    tint: "#eadfff", glitter: ["#a57cf5", "#ff9fe0", "#ffffff"], shape: "star",
-    desc: "Purple butterfly glitter in a magnetic case." },
-  { key: "magsafe|Sakura Pink", name: "Sakura Pink MagSafe",
-    tint: "#ffe4ee", glitter: ["#ff9ec4", "#ffd1e2", "#ffffff"], shape: "heart",
-    desc: "Soft cherry blossom pink glitter in a magnetic case." },
-  { key: "magsafe|Diamond", name: "Diamond MagSafe",
-    tint: "#eef1f6", glitter: ["#ffffff", "#bcd3ff", "#d5d9e6"], shape: "star",
-    desc: "Diamond-style sparkle in a magnetic case." },
 ];

@@ -135,11 +135,8 @@
     var list = PRODUCTS.filter(function (p) {
       return (view.line === "all" || p.line === view.line) && (!view.model || variant(p, view.model));
     });
-    var chips = ["all", "glitter", "magsafe"].map(function (l) {
-      return '<button class="chip" type="button" data-line="' + l + '" aria-pressed="' + (view.line === l) + '">' + (l === "all" ? "All cases" : LINES[l]) + "</button>";
-    }).join("");
     return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
-      '<div class="filters"><div class="chips">' + chips + "</div>" +
+      '<div class="filters">' +
       '<select id="phone" aria-label="Your phone">' + modelOptions(ALL_MODELS, view.model, "All phones") + "</select></div>" +
       (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No ' + (LINES[view.line] || "") + " cases for this phone yet. Try another style or phone.</p>") +
       "</section></div>";
