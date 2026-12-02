@@ -111,6 +111,12 @@
     "<div><strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
     "<div><strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
 
+  /* 视频：静音自动循环播放；如果访客的设备设置了“减少动态效果”，改为手动点击播放 */
+  var CALM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function video(name, label) {
+    return '<video src="media/' + name + '.mp4" poster="media/' + name + '.jpg" aria-label="' + esc(label) + '" muted loop playsinline preload="metadata"' + (CALM ? " controls" : " autoplay") + "></video>";
+  }
+
   /* ---------- 页面 ---------- */
   function home() {
     var f = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
@@ -118,7 +124,7 @@
       '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
       '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Amazon store ↗</a></div>' +
       '<span class="hint">Move your cursor or drag a finger across the glitter to stir it.</span></div>' +
-      '<div class="hero-art">' + f.slice(0, 3).map(function (p) { return art(p, true); }).join("") + "</div></div></section>" +
+      '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
       '<div class="wrap">' +
       '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + PRODUCTS.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
       '<select id="finder" aria-label="Your phone">' + modelOptions(ALL_MODELS, "", "Choose your phone") + "</select></section>" +
@@ -127,6 +133,9 @@
       '<section class="section"><div class="section-head"><h2>Shop by color</h2></div><div class="swatches">' +
       PRODUCTS.map(function (p) { return '<a href="#p-' + p.id + '">' + swatch(p) + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></section>" +
       PERKS +
+      '<section class="story"><div class="story-video">' + video("glitter-outdoors", "Liquid glitter cases held up outdoors") + "</div>" +
+      '<div class="story-copy"><h2>Sparkle wherever you go</h2><p>Every tilt, tap and turn sets the glitter drifting again. No two moments look the same.</p>' +
+      '<a class="btn" href="#shop">Find your color</a></div></section>' +
       '<section class="glass cta"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
       '<a class="btn" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></section></div>';
   }
