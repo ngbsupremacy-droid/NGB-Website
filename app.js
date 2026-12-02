@@ -1,11 +1,23 @@
-/* 网站的全部交互逻辑。一般不需要修改这个文件，改商品请看 products.js */
+/* 网站的全部交互逻辑。一般不需要修改这个文件。
+   店铺信息和颜色介绍在 products.js，机型、价格和亚马逊链接在 listings.js */
 (function () {
   "use strict";
-  var SHOP = window.SHOP, PRODUCTS = window.PRODUCTS;
+  var SHOP = window.SHOP, LISTINGS = window.LISTINGS || {};
   var app = document.getElementById("app");
-  var BRANDS = ["iPhone", "Samsung"];
-  var view = { brand: "all", sort: "default" };
+  var LINES = { glitter: "Liquid Glitter", magsafe: "MagSafe" };
+  var view = { line: "all", model: "" };
   var uid = 0;
+
+  /* 把颜色介绍和亚马逊商品数据合并成网站上的商品 */
+  var PRODUCTS = window.DESIGNS.map(function (d) {
+    var v = LISTINGS[d.key] || [];
+    return {
+      id: d.key.toLowerCase().replace(/[^a-z0-9]+/g, "-"), line: d.key.split("|")[0], color: d.key.split("|")[1],
+      name: d.name, featured: d.featured, tint: d.tint, glitter: d.glitter, shape: d.shape, desc: d.desc,
+      variants: v, from: Math.min.apply(null, v.map(function (x) { return x.price; })),
+    };
+  }).filter(function (p) { return p.variants.length; });
+  var COUNT = PRODUCTS.reduce(function (n, p) { return n + p.variants.length; }, 0);
 
   /* ---------- 小工具 ---------- */
   function esc(s) {
@@ -53,44 +65,102 @@
       '<rect x="26" y="26" width="82" height="82" rx="24" fill="#000000" fill-opacity=".2"/>' +
       '<circle cx="50" cy="50" r="15" fill="#15161c"/><circle cx="84" cy="50" r="15" fill="#15161c"/><circle cx="50" cy="84" r="15" fill="#15161c"/>' +
       '<circle cx="50" cy="50" r="6" fill="#343b55"/><circle cx="84" cy="50" r="6" fill="#343b55"/><circle cx="50" cy="84" r="6" fill="#343b55"/>' +
-      '<circle cx="86" cy="86" r="5" fill="#ffffff" fill-opacity=".7"/></svg>';
+      '<circle cx="86" cy="86" r="5" fill="#ffffff" fill-opacity=".7"/>' +
+      (p.line === "magsafe" ? '<circle cx="100" cy="230" r="52" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="7"/>' : "") + "</svg>";
   }
 
-  function priceHtml(p) {
-    return '<span class="price">' + money(p.price) + (p.was ? "<s>" + money(p.was) + "</s>" : "") + "</span>";
+  function variant(p, model) { return p.variants.filter(function (v) { return v.model === model; })[0]; }
+  function amazon(v) { return "https://www.amazon.com/dp/" + v.asin; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  /* 机型下拉菜单：按品牌分组 */
+  function modelOptions(list, selected, first) {
+    var groups = {}, order = [];
+    list.forEach(function (v) {
+      if (!groups[v.brand]) { groups[v.brand] = []; order.push(v.brand); }
+      if (groups[v.brand].indexOf(v.model) < 0) groups[v.brand].push(v.model);
+    });
+    return (first ? '<option value="">' + first + "</option>" : "") + order.map(function (b) {
+      return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (m) {
+        return '<option value="' + esc(m) + '"' + (m === selected ? " selected" : "") + ">" + esc(m) + "</option>";
+      }).join("") + "</optgroup>";
+    }).join("");
+  }
+  var ALL_MODELS = (function () {
+    var brands = ["iPhone", "Samsung", "Google Pixel", "Motorola", "Other"], seen = {}, out = [];
+    PRODUCTS.forEach(function (p) { p.variants.forEach(function (v) { if (!seen[v.model]) { seen[v.model] = 1; out.push(v); } }); });
+    function num(v) { var m = /\d+/.exec(v.model); return m ? Number(m[0]) : 0; }
+    return out.sort(function (a, b) { return brands.indexOf(a.brand) - brands.indexOf(b.brand) || num(b) - num(a) || (a.model < b.model ? -1 : 1); });
+  })();
+
+  function cardPrice(p) {
+    var v = view.model && variant(p, view.model);
+    return '<span class="price">' + (v ? money(v.price) : "from " + money(p.from)) + "</span>";
   }
   function card(p) {
-    return '<a class="card" style="--c:' + p.glitter[0] + '" href="#p-' + p.id + '">' +
-      '<div class="card-art">' + (p.tag ? '<span class="tag">' + esc(p.tag) + "</span>" : "") + art(p) + "</div>" +
-      "<h3>" + esc(p.name) + "</h3>" + priceHtml(p) + "</a>";
+    return '<a class="card" href="#p-' + p.id + '">' +
+      '<div class="card-art">' + (p.line === "magsafe" ? '<span class="tag">MagSafe</span>' : "") + art(p) + "</div>" +
+      "<h3>" + esc(p.name) + "</h3>" + cardPrice(p) +
+      '<span class="fit-count">' + plural(p.variants.length, "phone model") + "</span></a>";
   }
-
-  /* ---------- 页面 ---------- */
-  var PERKS = '<div class="perks">' +
-    "<div><strong>Glitter that really moves</strong><span>Sealed liquid inside the case lets every flake float and settle.</span></div>" +
-    "<div><strong>Pretty and protective</strong><span>Soft bumper with raised edges around the screen and camera.</span></div>" +
-    "<div><strong>Checkout on Amazon</strong><span>Tap Buy on Amazon and finish your order there.</span></div></div>";
-  function featured() { return PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4); }
   function swatch(p) {
     var g = p.glitter;
     return '<span class="swatch" style="background:linear-gradient(135deg,' + p.tint + " 0 34%," + g[0] + " 34% 67%," + (g[1] || g[0]) + ' 67%)"></span>';
   }
+  var PERKS = '<div class="perks">' +
+    "<div><strong>Glitter that really moves</strong><span>Liquid inside the case lets every flake float and settle.</span></div>" +
+    "<div><strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
+    "<div><strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
 
+  /* ---------- 页面 ---------- */
   function home() {
-    var f = featured();
+    var f = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
     return '<section class="hero" id="hero"><canvas id="glitter" aria-hidden="true"></canvas><div class="wrap hero-row">' +
       '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
       '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Amazon store ↗</a></div>' +
       '<span class="hint">Move your cursor or drag a finger across the glitter to stir it.</span></div>' +
       '<div class="hero-art">' + f.slice(0, 3).map(function (p) { return art(p, true); }).join("") + "</div></div></section>" +
       '<div class="wrap">' +
+      '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + PRODUCTS.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
+      '<select id="finder" aria-label="Your phone">' + modelOptions(ALL_MODELS, "", "Choose your phone") + "</select></section>" +
       '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
       '<div class="grid">' + f.map(card).join("") + "</div></section>" +
       '<section class="section"><div class="section-head"><h2>Shop by color</h2></div><div class="swatches">' +
       PRODUCTS.map(function (p) { return '<a href="#p-' + p.id + '">' + swatch(p) + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></section>" +
       PERKS +
-      '<section class="glass cta"><h2>Ready to sparkle?</h2><p>Every color ships from our Amazon store.</p>' +
+      '<section class="glass cta"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
       '<a class="btn" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></section></div>';
+  }
+
+  function shop() {
+    var list = PRODUCTS.filter(function (p) {
+      return (view.line === "all" || p.line === view.line) && (!view.model || variant(p, view.model));
+    });
+    var chips = ["all", "glitter", "magsafe"].map(function (l) {
+      return '<button class="chip" type="button" data-line="' + l + '" aria-pressed="' + (view.line === l) + '">' + (l === "all" ? "All cases" : LINES[l]) + "</button>";
+    }).join("");
+    return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
+      '<div class="filters"><div class="chips">' + chips + "</div>" +
+      '<select id="phone" aria-label="Your phone">' + modelOptions(ALL_MODELS, view.model, "All phones") + "</select></div>" +
+      (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No ' + (LINES[view.line] || "") + " cases for this phone yet. Try another style or phone.</p>") +
+      "</section></div>";
+  }
+
+  function detail(p) {
+    var v = (view.model && variant(p, view.model)) || p.variants[0];
+    var more = PRODUCTS.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
+    var box = p.line === "magsafe" ? "Screen protector and wrist strap with most models" : "Screen protector, ring holder and wrist strap with most models";
+    return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
+      '<div class="detail"><div class="detail-art" style="--c:' + p.glitter[0] + '">' + art(p, true) + "</div>" +
+      '<div class="glass detail-info"><span class="eyebrow">' + LINES[p.line] + " case</span>" +
+      "<h1>" + esc(p.name) + '</h1><span class="price">' + money(v.price) + "</span><p>" + esc(p.desc) + "</p>" +
+      '<div class="fits"><label class="label" for="model">Your phone</label><select id="model">' + modelOptions(p.variants, v.model) + "</select></div>" +
+      '<a class="btn" href="' + amazon(v) + '" target="_blank" rel="noopener">Buy on Amazon ↗</a>' +
+      '<p class="buy-note">Opens the Amazon listing for ' + esc(v.model) + ". Payment and delivery are handled by Amazon.</p>" +
+      '<dl class="specs"><dt>Style</dt><dd>' + (p.line === "magsafe" ? "Magnetic, MagSafe compatible liquid glitter" : "Liquid glitter") + "</dd>" +
+      "<dt>Color on Amazon</dt><dd>" + esc(p.color) + "</dd><dt>In the box</dt><dd>" + box + "</dd>" +
+      "<dt>Available for</dt><dd>" + plural(p.variants.length, "phone model") + "</dd></dl></div></div></section>" +
+      (more.length ? '<section class="section"><div class="section-head"><h2>More colors' + (view.model ? " for " + esc(view.model) : "") + '</h2><a href="#shop">See all</a></div>' +
+      '<div class="grid">' + more.map(card).join("") + "</div></section>" : "") + "</div>";
   }
 
   /* 首页的互动亮片：鼠标或手指划过时亮片会被搅动 */
@@ -131,39 +201,6 @@
     frame();
   }
 
-  function shop() {
-    var list = PRODUCTS.filter(function (p) {
-      return view.brand === "all" || p.models.some(function (m) { return m.indexOf(view.brand) === 0; });
-    });
-    if (view.sort === "asc") list.sort(function (a, b) { return a.price - b.price; });
-    if (view.sort === "desc") list.sort(function (a, b) { return b.price - a.price; });
-    var chips = ["all"].concat(BRANDS).map(function (b) {
-      return '<button class="chip" type="button" data-brand="' + b + '" aria-pressed="' + (view.brand === b) + '">' + (b === "all" ? "All phones" : b) + "</button>";
-    }).join("");
-    function opt(v, t) { return '<option value="' + v + '"' + (view.sort === v ? " selected" : "") + ">" + t + "</option>"; }
-    return '<div class="wrap"><section class="section"><div class="section-head"><h1>All quicksand cases</h1><span class="muted">' + list.length + " colors</span></div>" +
-      '<div class="filters"><div class="chips">' + chips + "</div>" +
-      '<select id="sort" aria-label="Sort">' + opt("default", "Featured") + opt("asc", "Price: low to high") + opt("desc", "Price: high to low") + "</select></div>" +
-      (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No cases for this phone yet.</p>') +
-      "</section></div>";
-  }
-
-  function detail(p) {
-    var specs = Object.keys(p.specs).map(function (k) { return "<dt>" + esc(k) + "</dt><dd>" + esc(p.specs[k]) + "</dd>"; }).join("");
-    var more = PRODUCTS.filter(function (q) { return q.id !== p.id; }).slice(0, 4);
-    return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
-      '<div class="detail"><div class="detail-art" style="--c:' + p.glitter[0] + '">' + art(p, true) + "</div>" +
-      '<div class="glass detail-info">' + (p.tag ? '<span class="eyebrow">' + esc(p.tag) + "</span>" : "") +
-      "<h1>" + esc(p.name) + "</h1>" + priceHtml(p) + "<p>" + esc(p.desc) + "</p>" +
-      '<div class="fits"><span class="label">Fits</span><ul>' +
-      p.models.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>" +
-      '<a class="btn" href="' + esc(p.amazon) + '" target="_blank" rel="noopener">Buy on Amazon ↗</a>' +
-      '<p class="buy-note">Choose your phone model on Amazon. Payment and delivery are handled there.</p>' +
-      '<dl class="specs">' + specs + "</dl></div></div></section>" +
-      '<section class="section"><div class="section-head"><h2>More colors</h2><a href="#shop">See all</a></div>' +
-      '<div class="grid">' + more.map(card).join("") + "</div></section></div>";
-  }
-
   /* ---------- 路由：根据网址里 # 后面的名字决定显示哪个页面 ---------- */
   function render() {
     var r = (location.hash || "#home").slice(1) || "home", html, nav = "home";
@@ -178,18 +215,15 @@
     });
   }
 
-  /* ---------- 点击与输入 ---------- */
+  /* ---------- 点击与选择 ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button");
-    if (!t) return;
-    if (t.hasAttribute("data-scroll")) {
-      var sc = document.getElementById("scroller");
-      sc.scrollBy({ left: Number(t.getAttribute("data-scroll")) * sc.clientWidth * 0.8, behavior: "smooth" });
-    }
-    else if (t.hasAttribute("data-brand")) { view.brand = t.getAttribute("data-brand"); render(); }
+    if (t && t.hasAttribute("data-line")) { view.line = t.getAttribute("data-line"); render(); }
   });
   document.addEventListener("change", function (e) {
-    if (e.target.id === "sort") { view.sort = e.target.value; render(); }
+    var t = e.target;
+    if (t.id === "phone" || t.id === "model") { view.model = t.value; render(); }
+    else if (t.id === "finder" && t.value) { view.model = t.value; view.line = "all"; location.hash = "#shop"; }
   });
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
 
@@ -199,5 +233,6 @@
   document.getElementById("store-link").href = SHOP.amazonStore;
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
+  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices are from our Amazon listings as of " + SHOP.pricesAsOf + " and may have changed. Case pictures on this site are illustrations.";
   render();
 })();
