@@ -4,7 +4,7 @@
   var SHOP = window.SHOP, PRODUCTS = window.PRODUCTS;
   var app = document.getElementById("app");
   var BRANDS = ["iPhone", "Samsung"];
-  var STYLES = ["soft", "sweet", "luxe"];
+  var STYLES = ["editorial", "noir", "gallery"];
   var view = { brand: "all", sort: "default" };
   var uid = 0;
 
@@ -61,24 +61,63 @@
     return '<span class="price">' + money(p.price) + (p.was ? "<s>" + money(p.was) + "</s>" : "") + "</span>";
   }
   function card(p) {
-    return '<a class="card" href="#p-' + p.id + '">' +
+    return '<a class="card" style="--c:' + p.glitter[0] + '" href="#p-' + p.id + '">' +
       '<div class="card-art">' + (p.tag ? '<span class="tag">' + esc(p.tag) + "</span>" : "") + art(p) + "</div>" +
       "<h3>" + esc(p.name) + "</h3>" + priceHtml(p) + "</a>";
   }
 
   /* ---------- 页面 ---------- */
+  var PERKS = '<div class="perks">' +
+    "<div><strong>Glitter that really moves</strong><span>Sealed liquid inside the case lets every flake float and settle.</span></div>" +
+    "<div><strong>Pretty and protective</strong><span>Soft bumper with raised edges around the screen and camera.</span></div>" +
+    "<div><strong>Checkout on Amazon</strong><span>Tap Buy on Amazon and finish your order there.</span></div></div>";
+  function featured() { return PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4); }
+  function words(s) { var i = s.indexOf(". "); return i < 0 ? [s, ""] : [s.slice(0, i + 1), s.slice(i + 2)]; }
+
+  /* 风格 A：杂志画报 */
+  function homeEditorial() {
+    var f = featured(), w = words(SHOP.slogan);
+    return '<section class="ed-hero"><div class="wrap">' +
+      '<div class="ed-top"><span>The Quicksand Edit</span><span>' + esc(SHOP.eyebrow) + "</span><span>iPhone &amp; Galaxy</span></div>" +
+      "<h1>" + esc(w[0]) + (w[1] ? " <em>" + esc(w[1]) + "</em>" : "") + "</h1>" +
+      '<div class="ed-cols"><div class="ed-text"><p>' + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div>' +
+      '<a class="ed-arch" href="#p-' + f[0].id + '">' + art(f[0], true) + "<span>" + esc(f[0].name) + ", " + money(f[0].price) + "</span></a>" +
+      '<div class="ed-side"><p class="ed-quote">Like a snow globe for your phone.</p>' +
+      '<a class="ed-mini" href="#p-' + f[1].id + '">' + art(f[1]) + "<span>" + esc(f[1].name) + "<br>" + money(f[1].price) + "</span></a></div>" +
+      "</div></div></section>" +
+      '<div class="wrap"><section class="section"><div class="section-head"><h2>In this edit</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
+      '<div class="ed-rows">' + f.map(function (p) {
+        return '<a class="ed-row" href="#p-' + p.id + '"><div class="ed-thumb">' + art(p) + "</div><h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" + priceHtml(p) + "</a>";
+      }).join("") + "</div></section>" + PERKS + "</div>";
+  }
+
+  /* 风格 B：暗夜珠宝 */
+  function homeNoir() {
+    var f = featured(), w = words(SHOP.slogan);
+    return '<section class="no-hero"><div class="wrap no-hero-in">' +
+      '<span class="eyebrow">' + esc(SHOP.eyebrow) + "</span>" +
+      "<h1>" + esc(w[0]) + (w[1] ? "<br>" + esc(w[1]) : "") + "</h1>" +
+      '<div class="no-stage">' + [f[1], f[2], f[0]].map(function (p) { return art(p, true); }).join("") + "</div>" +
+      "<p>" + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div></section>' +
+      '<div class="wrap"><section class="section"><div class="section-head"><h2>The collection</h2>' +
+      '<div class="no-arrows"><button type="button" data-scroll="-1" aria-label="Previous">←</button><button type="button" data-scroll="1" aria-label="Next">→</button></div></div>' +
+      '<div class="scroller" id="scroller" tabindex="0">' + PRODUCTS.map(card).join("") + "</div></section>" + PERKS + "</div>";
+  }
+
+  /* 风格 C：极简画廊 */
+  function homeGallery() {
+    var f = featured();
+    return '<div class="wrap"><section class="ga-hero"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1></section>" +
+      '<section class="ga-shelf">' + f.map(function (p) { return art(p, true); }).join("") + "</section>" +
+      '<div class="ga-labels">' + f.map(function (p) {
+        return '<a href="#p-' + p.id + '"><strong>' + esc(p.name) + "</strong><span>" + money(p.price) + "</span></a>";
+      }).join("") + "</div>" +
+      '<section class="ga-about"><p>' + esc(SHOP.intro) + '</p><a class="btn" href="#shop">View all ' + PRODUCTS.length + " colors</a></section>" + PERKS + "</div>";
+  }
+
   function home() {
-    var feat = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
-    return '<section class="hero"><div class="wrap hero-row">' +
-      '<div class="hero-copy"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
-      '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a></div></div>' +
-      '<div class="hero-art">' + feat.slice(0, 3).map(function (p) { return art(p, true); }).join("") + "</div></div></section>" +
-      '<div class="wrap"><div class="perks">' +
-      "<div><strong>Glitter that really moves</strong><span>Sealed liquid inside the case lets every flake float and settle.</span></div>" +
-      "<div><strong>Pretty and protective</strong><span>Soft bumper with raised edges around the screen and camera.</span></div>" +
-      "<div><strong>Checkout on Amazon</strong><span>Tap Buy on Amazon and finish your order there.</span></div></div>" +
-      '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
-      '<div class="grid">' + feat.map(card).join("") + "</div></section></div>";
+    var s = document.documentElement.getAttribute("data-style");
+    return s === "noir" ? homeNoir() : s === "gallery" ? homeGallery() : homeEditorial();
   }
 
   function shop() {
@@ -101,7 +140,7 @@
   function detail(p) {
     var specs = Object.keys(p.specs).map(function (k) { return "<dt>" + esc(k) + "</dt><dd>" + esc(p.specs[k]) + "</dd>"; }).join("");
     return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
-      '<div class="detail"><div class="detail-art">' + art(p, true) + "</div>" +
+      '<div class="detail"><div class="detail-art" style="--c:' + p.glitter[0] + '">' + art(p, true) + "</div>" +
       '<div class="detail-info"><h1>' + esc(p.name) + "</h1>" + priceHtml(p) + "<p>" + esc(p.desc) + "</p>" +
       '<div class="fits"><span class="label">Fits</span><ul>' +
       p.models.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>" +
@@ -125,7 +164,7 @@
 
   /* ---------- 风格 ---------- */
   function setStyle(s) {
-    if (STYLES.indexOf(s) < 0) s = "soft";
+    if (STYLES.indexOf(s) < 0) s = STYLES[0];
     document.documentElement.setAttribute("data-style", s);
     [].forEach.call(document.querySelectorAll("[data-style-pick]"), function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-style-pick") === s));
@@ -136,10 +175,14 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button");
     if (!t) return;
-    if (t.hasAttribute("data-brand")) { view.brand = t.getAttribute("data-brand"); render(); }
+    if (t.hasAttribute("data-scroll")) {
+      var sc = document.getElementById("scroller");
+      sc.scrollBy({ left: Number(t.getAttribute("data-scroll")) * sc.clientWidth * 0.8, behavior: "smooth" });
+    }
+    else if (t.hasAttribute("data-brand")) { view.brand = t.getAttribute("data-brand"); render(); }
     else if (t.hasAttribute("data-style-pick")) {
-      setStyle(t.getAttribute("data-style-pick"));
-      try { localStorage.setItem("style", t.getAttribute("data-style-pick")); } catch (err) { /* 记不住也不影响使用 */ }
+      setStyle(t.getAttribute("data-style-pick")); render(); window.scrollTo(0, 0);
+      try { localStorage.setItem("look", t.getAttribute("data-style-pick")); } catch (err) { /* 记不住也不影响使用 */ }
     }
   });
   document.addEventListener("change", function (e) {
@@ -152,7 +195,7 @@
   if (SHOP.showStylePicker) {
     document.getElementById("picker").hidden = false;
     document.body.classList.add("has-picker");
-    try { style = localStorage.getItem("style") || style; } catch (err) { /* 使用默认风格 */ }
+    try { style = localStorage.getItem("look") || style; } catch (err) { /* 使用默认风格 */ }
   }
   setStyle(style);
   document.title = SHOP.name;

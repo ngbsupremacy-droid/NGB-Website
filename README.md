@@ -21,7 +21,7 @@
 
 打开 `products.js`，文件里有每个字段的中文说明。
 
-- 换风格：改 `style`，可选 `soft`（奶油柔和）、`sweet`（甜美少女）、`luxe`（精致轻奢）。
+- 换风格：改 `style`，可选 `editorial`（杂志画报）、`noir`（暗夜珠宝）、`gallery`（极简画廊）。
 - 选定风格后，把 `showStylePicker` 改成 `false`，页面底部的风格切换条就会消失。
 - 亚马逊链接：把 `amazonStore` 和每个商品的 `amazon` 换成真实链接。
 
