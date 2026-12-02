@@ -11,7 +11,7 @@ window.SHOP = {
   amazonStore: "https://www.amazon.com/s?me=A1FZ2KABVFZX1L&marketplaceID=ATVPDKIKX0DER", // 你的亚马逊店铺链接
   contact: "",                                  // 页脚联系方式，例如 "hello@example.com"，留空则不显示
 
-  style: "editorial",     // 网站风格：editorial 杂志画报 / noir 暗夜珠宝 / gallery 极简画廊
+  style: "pop",           // 网站风格：pop 大胆撞色 / liquid 流光玻璃 / deco 复古精品店
   showStylePicker: true,  // 页面底部的风格切换条，选定风格后改成 false
 };
 

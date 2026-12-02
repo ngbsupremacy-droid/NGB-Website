@@ -4,7 +4,7 @@
   var SHOP = window.SHOP, PRODUCTS = window.PRODUCTS;
   var app = document.getElementById("app");
   var BRANDS = ["iPhone", "Samsung"];
-  var STYLES = ["editorial", "noir", "gallery"];
+  var STYLES = ["pop", "liquid", "deco"];
   var view = { brand: "all", sort: "default" };
   var uid = 0;
 
@@ -74,50 +74,84 @@
   function featured() { return PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4); }
   function words(s) { var i = s.indexOf(". "); return i < 0 ? [s, ""] : [s.slice(0, i + 1), s.slice(i + 2)]; }
 
-  /* 风格 A：杂志画报 */
-  function homeEditorial() {
+  function minPrice() { return Math.min.apply(null, PRODUCTS.map(function (p) { return p.price; })); }
+
+  /* 风格 A：大胆撞色 */
+  function homePop() {
     var f = featured(), w = words(SHOP.slogan);
-    return '<section class="ed-hero"><div class="wrap">' +
-      '<div class="ed-top"><span>The Quicksand Edit</span><span>' + esc(SHOP.eyebrow) + "</span><span>iPhone &amp; Galaxy</span></div>" +
-      "<h1>" + esc(w[0]) + (w[1] ? " <em>" + esc(w[1]) + "</em>" : "") + "</h1>" +
-      '<div class="ed-cols"><div class="ed-text"><p>' + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div>' +
-      '<a class="ed-arch" href="#p-' + f[0].id + '">' + art(f[0], true) + "<span>" + esc(f[0].name) + ", " + money(f[0].price) + "</span></a>" +
-      '<div class="ed-side"><p class="ed-quote">Like a snow globe for your phone.</p>' +
-      '<a class="ed-mini" href="#p-' + f[1].id + '">' + art(f[1]) + "<span>" + esc(f[1].name) + "<br>" + money(f[1].price) + "</span></a></div>" +
-      "</div></div></section>" +
-      '<div class="wrap"><section class="section"><div class="section-head"><h2>In this edit</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
-      '<div class="ed-rows">' + f.map(function (p) {
-        return '<a class="ed-row" href="#p-' + p.id + '"><div class="ed-thumb">' + art(p) + "</div><h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" + priceHtml(p) + "</a>";
-      }).join("") + "</div></section>" + PERKS + "</div>";
+    var tick = "<span>Liquid glitter</span><span>✦</span><span>Quicksand cases</span><span>✦</span><span>iPhone &amp; Galaxy</span><span>✦</span><span>Buy on Amazon</span><span>✦</span>";
+    return '<section class="po-hero"><div class="po-left"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span>" +
+      "<h1>" + esc(w[0]) + (w[1] ? " <em>" + esc(w[1]) + "</em>" : "") + "</h1><p>" + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div>' +
+      '<a class="po-right" href="#p-' + f[0].id + '">' + art(f[0], true) + '<span class="po-badge">from<strong>' + money(minPrice()) + "</strong></span></a></section>" +
+      '<div class="po-ticker" aria-hidden="true"><div>' + tick + tick + tick + tick + "</div></div>" +
+      '<div class="wrap"><section class="section"><div class="section-head"><h2>Pick your sparkle</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
+      '<div class="grid">' + f.map(card).join("") + "</div></section>" + PERKS + "</div>";
   }
 
-  /* 风格 B：暗夜珠宝 */
-  function homeNoir() {
-    var f = featured(), w = words(SHOP.slogan);
-    return '<section class="no-hero"><div class="wrap no-hero-in">' +
-      '<span class="eyebrow">' + esc(SHOP.eyebrow) + "</span>" +
-      "<h1>" + esc(w[0]) + (w[1] ? "<br>" + esc(w[1]) : "") + "</h1>" +
-      '<div class="no-stage">' + [f[1], f[2], f[0]].map(function (p) { return art(p, true); }).join("") + "</div>" +
-      "<p>" + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div></section>' +
-      '<div class="wrap"><section class="section"><div class="section-head"><h2>The collection</h2>' +
-      '<div class="no-arrows"><button type="button" data-scroll="-1" aria-label="Previous">←</button><button type="button" data-scroll="1" aria-label="Next">→</button></div></div>' +
-      '<div class="scroller" id="scroller" tabindex="0">' + PRODUCTS.map(card).join("") + "</div></section>" + PERKS + "</div>";
-  }
-
-  /* 风格 C：极简画廊 */
-  function homeGallery() {
+  /* 风格 B：流光玻璃 */
+  function homeLiquid() {
     var f = featured();
-    return '<div class="wrap"><section class="ga-hero"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1></section>" +
-      '<section class="ga-shelf">' + f.map(function (p) { return art(p, true); }).join("") + "</section>" +
-      '<div class="ga-labels">' + f.map(function (p) {
-        return '<a href="#p-' + p.id + '"><strong>' + esc(p.name) + "</strong><span>" + money(p.price) + "</span></a>";
-      }).join("") + "</div>" +
-      '<section class="ga-about"><p>' + esc(SHOP.intro) + '</p><a class="btn" href="#shop">View all ' + PRODUCTS.length + " colors</a></section>" + PERKS + "</div>";
+    return '<section class="li-hero" id="li-hero"><canvas id="glitter" aria-hidden="true"></canvas><div class="wrap li-in"><div class="li-panel">' +
+      '<span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
+      '<a class="btn" href="#shop">Shop all cases</a><span class="li-hint">Move your cursor or drag a finger across the glitter to stir it.</span></div></div></section>' +
+      '<div class="wrap"><section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
+      '<div class="grid">' + f.map(card).join("") + "</div></section>" + PERKS + "</div>";
+  }
+
+  /* 风格 C：复古精品店 */
+  function homeDeco() {
+    var f = featured();
+    function cell(p, cls) {
+      return '<a class="de-cell ' + cls + '" href="#p-' + p.id + '">' + art(p, cls.indexOf("de-big") >= 0) + "<span><strong>" + esc(p.name) + "</strong>" + money(p.price) + "</span></a>";
+    }
+    return '<div class="wrap"><div class="de-bento">' +
+      '<div class="de-cell de-title"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + '</p><a class="btn" href="#shop">Shop all cases</a></div>' +
+      cell(f[2], "de-big de-rays") + cell(f[0], "de-blush") + cell(f[1], "de-cream") +
+      '<div class="de-cell de-note"><p>Like a snow globe for your phone.</p></div>' + cell(f[3], "de-blush") +
+      "</div>" + PERKS + "</div>";
   }
 
   function home() {
     var s = document.documentElement.getAttribute("data-style");
-    return s === "noir" ? homeNoir() : s === "gallery" ? homeGallery() : homeEditorial();
+    return s === "liquid" ? homeLiquid() : s === "deco" ? homeDeco() : homePop();
+  }
+
+  /* 风格 B 首页的互动亮片：鼠标或手指划过时亮片会被搅动 */
+  var raf = 0;
+  function startGlitter() {
+    cancelAnimationFrame(raf);
+    var c = document.getElementById("glitter");
+    if (!c) return;
+    var ctx = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cols = ["#ff8fc0", "#b79cff", "#8fd3ff", "#ffd98a", "#ffffff", "#7ee8c4"];
+    var ps = [], mx = -9999, my = -9999, pmx = -9999, pmy = -9999, rand = rng("liquid");
+    function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size();
+    for (var i = 0; i < 170; i++) ps.push({ x: rand() * W, y: rand() * H, vx: 0, vy: 0, r: 1.5 + rand() * 5, c: cols[i % cols.length], star: rand() < 0.35, a: rand() * 6.28, w: 0.15 + rand() * 0.5 });
+    document.getElementById("li-hero").onpointermove = function (e) { var b = c.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; };
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function frame() {
+      if (!c.isConnected) return;
+      if (c.clientWidth !== W || c.clientHeight !== H) size();
+      ctx.clearRect(0, 0, W, H);
+      var dx = mx - pmx, dy = my - pmy, moved = Math.abs(dx) + Math.abs(dy) < 160;
+      pmx = mx; pmy = my;
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i], ex = p.x - mx, ey = p.y - my, d2 = ex * ex + ey * ey;
+        if (moved && d2 < 19600) { var f = (1 - d2 / 19600) * 0.3; p.vx += dx * f; p.vy += dy * f; }
+        p.vx *= 0.95; p.vy *= 0.95; p.x += p.vx; p.y += p.vy + p.w; p.a += 0.03;
+        if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+        if (p.y < -40) p.y = -12;
+        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
+        ctx.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(p.a));
+        ctx.fillStyle = p.c; ctx.beginPath();
+        if (p.star) { var r = p.r * 1.8; ctx.moveTo(p.x, p.y - r); ctx.quadraticCurveTo(p.x, p.y, p.x + r, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + r); ctx.quadraticCurveTo(p.x, p.y, p.x - r, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - r); }
+        else ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+      if (!still) raf = requestAnimationFrame(frame);
+    }
+    frame();
   }
 
   function shop() {
@@ -156,6 +190,7 @@
     else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; }
     else html = home();
     app.innerHTML = html;
+    startGlitter();
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === nav) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -182,7 +217,7 @@
     else if (t.hasAttribute("data-brand")) { view.brand = t.getAttribute("data-brand"); render(); }
     else if (t.hasAttribute("data-style-pick")) {
       setStyle(t.getAttribute("data-style-pick")); render(); window.scrollTo(0, 0);
-      try { localStorage.setItem("look", t.getAttribute("data-style-pick")); } catch (err) { /* 记不住也不影响使用 */ }
+      try { localStorage.setItem("look3", t.getAttribute("data-style-pick")); } catch (err) { /* 记不住也不影响使用 */ }
     }
   });
   document.addEventListener("change", function (e) {
@@ -195,7 +230,7 @@
   if (SHOP.showStylePicker) {
     document.getElementById("picker").hidden = false;
     document.body.classList.add("has-picker");
-    try { style = localStorage.getItem("look") || style; } catch (err) { /* 使用默认风格 */ }
+    try { style = localStorage.getItem("look3") || style; } catch (err) { /* 使用默认风格 */ }
   }
   setStyle(style);
   document.title = SHOP.name;
