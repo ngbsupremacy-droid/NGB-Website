@@ -10,9 +10,6 @@ window.SHOP = {
   intro: "Quicksand cases filled with floating glitter that drifts every time you move. Made for iPhone and Samsung Galaxy.",
   amazonStore: "https://www.amazon.com/s?me=A1FZ2KABVFZX1L&marketplaceID=ATVPDKIKX0DER", // 你的亚马逊店铺链接
   contact: "",                                  // 页脚联系方式，例如 "hello@example.com"，留空则不显示
-
-  style: "pop",           // 网站风格：pop 大胆撞色 / liquid 流光玻璃 / deco 复古精品店
-  showStylePicker: true,  // 页面底部的风格切换条，选定风格后改成 false
 };
 
 /*
