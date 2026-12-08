@@ -7,7 +7,7 @@
   var LINES = { glitter: "Liquid Glitter", magsafe: "MagSafe" };
   var view = { line: "all", model: "" };
   var SHOTS = [1, 3, 4, 5, 6, 7, 8];   /* 商品图的编号：p1.webp、p3.webp…… */
-  var SHOT_ALT = { 1: "case with screen protector, ring holder and wrist strap", 3: "glitter drifting in three stages", 4: "raised edges around the screen and camera", 5: "case lying face down on its raised edge", 6: "close-up of the cushioned corner", 7: "case held in hand", 8: "everything that comes in the box" };
+  var SHOT_ALT = { 1: "case with screen protector, ring holder and wrist strap", 2: "compatible phone models", 3: "glitter drifting in three stages", 4: "close-up of the case edge", 5: "case lying face down on its raised edge", 6: "close-up of the cushioned corner", 7: "case held in hand", 8: "everything that comes in the box" };
 
   /* 把颜色介绍和亚马逊商品数据合并成网站上的商品 */
   var PRODUCTS = window.DESIGNS.map(function (d) {
@@ -42,7 +42,20 @@
 
   /* ---------- 商品图片：来自 media/colors/<颜色代码>/ ---------- */
   function src(p, file) { return "media/colors/" + p.photos + "/" + file + ".webp"; }
+  /* 某个颜色在某个机型下要显示的图片。own: "full" 有整套专属图 / "part" 只有一张专属图 / "" 用通用图 */
+  var GENERIC = "iPhone 17e / iPhone 16e";   /* 通用图拍的是这个机型 */
+  function photosFor(p, model) {
+    var generic = p.shots.map(function (n) { return { n: n, src: src(p, "p" + n) }; });
+    var mine = ((window.MODEL_PHOTOS || {})[p.photos] || {})[model] || [];
+    mine = mine.map(function (x) { return { n: x[0], src: "media/models/" + x[1] + ".webp" }; });
+    if (mine.length >= 7) return { list: mine, own: "full" };
+    if (model === GENERIC && p.shots.length > 1) return { list: generic, own: "full" };
+    if (mine.length) return { list: mine.concat(generic), own: "part" };
+    return { list: generic, own: "" };
+  }
   function thumb(p) {
+    var ph = view.model ? photosFor(p, view.model) : null;
+    if (ph && ph.own === "full" && view.model !== GENERIC) return '<img class="photo" src="' + ph.list[0].src + '" alt="' + esc(p.name + " liquid glitter case for " + view.model) + '" width="1000" height="1000" loading="lazy">';
     return '<img class="photo" src="' + src(p, "thumb") + '" alt="' + esc(p.name) + ' liquid glitter case" width="560" height="560" loading="lazy">';
   }
 
@@ -133,14 +146,17 @@
 
   function detail(p) {
     var v = (view.model && variant(p, view.model)) || p.variants[0];
+    var ph = photosFor(p, v.model);
     var more = PRODUCTS.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
     var box = p.line === "magsafe" ? "Screen protector and wrist strap with most models" : "Screen protector, ring holder and wrist strap with most models";
     return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
-      '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + src(p, "p" + p.shots[0]) + '" alt="' + esc(p.name) + " " + SHOT_ALT[p.shots[0]] + '" width="1100" height="1100"></div>' +
-      (p.shots.length > 1 ? '<div class="thumbs">' + p.shots.map(function (n, i) {
-        return '<button type="button" data-shot="' + src(p, "p" + n) + '" data-alt="' + esc(p.name + " " + SHOT_ALT[n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + src(p, "p" + n) + '" alt="" width="1100" height="1100" loading="lazy"></button>';
+      '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + ph.list[0].src + '" alt="' + esc(p.name + " " + SHOT_ALT[ph.list[0].n]) + '" width="1000" height="1000"></div>' +
+      (ph.list.length > 1 ? '<div class="thumbs">' + ph.list.map(function (x, i) {
+        return '<button type="button" data-shot="' + x.src + '" data-alt="' + esc(p.name + " " + SHOT_ALT[x.n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[x.n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + x.src + '" alt="" width="1000" height="1000" loading="lazy"></button>';
       }).join("") + "</div>" : "") +
-      '<p class="photo-note">Photos show one phone model. The camera cutout on yours will match your phone.</p></div>' +
+      '<p class="photo-note">' + (ph.own === "full" ? "Photos show the case for " + esc(v.model) + "." :
+        ph.own === "part" ? "The first photo shows the case for " + esc(v.model) + ". The other photos show another phone model, so the camera cutout differs." :
+        "Photos show another phone model. The camera cutout on yours will match " + esc(v.model) + ".") + "</p></div>" +
       '<div class="glass detail-info"><span class="eyebrow">' + LINES[p.line] + " case</span>" +
       "<h1>" + esc(p.name) + '</h1><span class="price">' + money(v.price) + "</span><p>" + esc(p.desc) + "</p>" +
       '<div class="fits"><label class="label" for="model">Your phone</label><select id="model">' + modelOptions(p.variants, v.model) + "</select></div>" +

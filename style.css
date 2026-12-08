@@ -152,7 +152,7 @@ button { font: inherit; color: inherit; }
 .gallery { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .gallery-main { border-radius: 40px; overflow: hidden; background: #ffffff; border: 1px solid var(--glass-edge); box-shadow: var(--shadow); }
 .gallery-main img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.thumbs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
 .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background: #ffffff; cursor: pointer; line-height: 0; opacity: .75; transition: opacity .2s; }
 .thumbs button:hover, .thumbs button[aria-current] { opacity: 1; }
 .thumbs button[aria-current] { border-color: var(--accent); }
