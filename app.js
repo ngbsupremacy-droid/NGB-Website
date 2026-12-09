@@ -5,7 +5,11 @@
   var SHOP = window.SHOP, LISTINGS = window.LISTINGS || {};
   var app = document.getElementById("app");
   var LINES = { glitter: "Liquid Glitter", magsafe: "MagSafe" };
-  var view = { line: "all", model: "" };
+  var view = { line: "all", model: "", brand: "" };
+  /* 机型排序用：品牌顺序、三星系列顺序、同一代里的先后 */
+  var BRANDS = ["Apple", "Samsung", "Google Pixel", "Motorola", "Other"];
+  var SERIES = ["Galaxy S", "Galaxy Z", "Galaxy Note", "Galaxy A"];
+  var TIERS = ["Pro Max", "Ultra", "Pro XL", "Pro", "Plus", "Air", "Edge"];
   var SHOTS = [1, 3, 4, 5, 6, 7, 8];   /* 商品图的编号：p1.webp、p3.webp…… */
   var SHOT_ALT = { 1: "case with screen protector, ring holder and wrist strap", 2: "compatible phone models", 3: "glitter drifting in three stages", 4: "close-up of the case edge", 5: "case lying face down on its raised edge", 6: "close-up of the cushioned corner", 7: "case held in hand", 8: "everything that comes in the box" };
 
@@ -16,7 +20,7 @@
       id: d.key.toLowerCase().replace(/[^a-z0-9]+/g, "-"), line: d.key.split("|")[0], color: d.key.split("|")[1],
       name: d.name, featured: d.featured, soon: !!d.soon && !v.length, tint: d.tint, glitter: d.glitter, desc: d.desc,
       photos: d.photos, shots: SHOTS.slice(0, d.shots || 0), scenes: d.scenes || 0,
-      variants: v, from: Math.min.apply(null, v.map(function (x) { return x.price; })),
+      variants: newestFirst(v), from: Math.min.apply(null, v.map(function (x) { return x.price; })),
     };
   }).filter(function (p) { return p.variants.length || p.soon; });
   var LIVE = PRODUCTS.filter(function (p) { return !p.soon; });
@@ -64,23 +68,39 @@
   function amazon(v) { return "https://www.amazon.com/dp/" + v.asin; }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
   /* 机型下拉菜单：按品牌分组 */
-  function modelOptions(list, selected, first) {
-    var groups = {}, order = [];
-    list.forEach(function (v) {
-      if (!groups[v.brand]) { groups[v.brand] = []; order.push(v.brand); }
-      if (groups[v.brand].indexOf(v.model) < 0) groups[v.brand].push(v.model);
-    });
-    return (first ? '<option value="">' + first + "</option>" : "") + order.map(function (b) {
-      return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (m) {
-        return '<option value="' + esc(m) + '"' + (m === selected ? " selected" : "") + ">" + esc(m) + "</option>";
-      }).join("") + "</optgroup>";
-    }).join("");
+  /* ---------- 机型选择：先选品牌，再选机型（新款在前） ---------- */
+  function rank(model) {
+    var series = 0, m = /\d+/.exec(model), n = m ? Number(m[0]) : 0, tier = TIERS.length;
+    SERIES.forEach(function (x, i) { if (model.indexOf(x) === 0) series = i; });
+    if (/^iPhone X/.test(model)) n = 10;
+    else if (/^iPhone Air/.test(model)) n = 17;
+    else if (/^iPhone SE/.test(model)) n = 8;
+    else if (/^iPod/.test(model)) n = 0;
+    TIERS.some(function (x, i) { if (model.indexOf(x) >= 0) { tier = i; return true; } });
+    return [series, -n, tier];
+  }
+  function newestFirst(list) {
+    return list.map(function (v, i) { return { v: v, r: rank(v.model), i: i }; }).sort(function (a, b) {
+      return BRANDS.indexOf(a.v.brand) - BRANDS.indexOf(b.v.brand) || a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2] || a.i - b.i;
+    }).map(function (x) { return x.v; });
+  }
+  function brandOf(list, model) { var v = list.filter(function (x) { return x.model === model; })[0]; return v ? v.brand : ""; }
+  /* id: 下拉菜单的名字；list: 可选的机型；selected: 已选机型；first: 没选时显示的文字（留空表示必须选一个） */
+  function picker(id, list, selected, first) {
+    var brands = BRANDS.filter(function (b) { return list.some(function (v) { return v.brand === b; }); });
+    var brand = brandOf(list, selected) || (brands.indexOf(view.brand) >= 0 ? view.brand : brands[0]);
+    var seen = {}, models = list.filter(function (v) { if (v.brand !== brand || seen[v.model]) return false; seen[v.model] = 1; return true; });
+    return '<div class="picker" data-picker="' + id + '"><div class="brands" role="group" aria-label="Phone brand">' + brands.map(function (b) {
+      return '<button type="button" class="chip" data-brand="' + esc(b) + '" aria-pressed="' + (b === brand) + '">' + esc(b) + "</button>";
+    }).join("") + '</div><select id="' + id + '" aria-label="' + esc(brand) + ' model">' +
+      (first ? '<option value="">' + first + "</option>" : "") + models.map(function (v) {
+        return '<option value="' + esc(v.model) + '"' + (v.model === selected ? " selected" : "") + ">" + esc(v.model) + "</option>";
+      }).join("") + "</select></div>";
   }
   var ALL_MODELS = (function () {
-    var brands = ["Apple", "Samsung", "Google Pixel", "Motorola", "Other"], seen = {}, out = [];
+    var seen = {}, out = [];
     PRODUCTS.forEach(function (p) { p.variants.forEach(function (v) { if (!seen[v.model]) { seen[v.model] = 1; out.push(v); } }); });
-    function num(v) { var m = /\d+/.exec(v.model); return m ? Number(m[0]) : 0; }
-    return out.sort(function (a, b) { return brands.indexOf(a.brand) - brands.indexOf(b.brand) || num(b) - num(a) || (a.model < b.model ? -1 : 1); });
+    return newestFirst(out);
   })();
 
   function cardPrice(p) {
@@ -118,7 +138,7 @@
       '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
       '<div class="wrap">' +
       '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + LIVE.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
-      '<select id="finder" aria-label="Your phone">' + modelOptions(ALL_MODELS, "", "Choose your phone") + "</select></section>" +
+      picker("finder", ALL_MODELS, "", "Choose your model") + "</section>" +
       '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
       '<div class="grid">' + f.map(card).join("") + "</div></section>" +
       '<section class="section"><div class="section-head"><h2>Every color has a story</h2><span class="muted">Swipe to explore</span></div><div class="rail">' +
@@ -141,7 +161,7 @@
     });
     return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
       '<div class="filters">' +
-      '<select id="phone" aria-label="Your phone">' + modelOptions(ALL_MODELS, view.model, "All phones") + "</select></div>" +
+      picker("phone", ALL_MODELS, view.model, "All models") + "</div>" +
       (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No ' + (LINES[view.line] || "") + " cases for this phone yet. Try another style or phone.</p>") +
       "</section></div>";
   }
@@ -162,7 +182,7 @@
         "Photos show another phone model. The camera cutout on yours will match " + esc(v.model) + ".") + "</p></div>" +
       '<div class="glass detail-info"><span class="eyebrow">' + LINES[p.line] + " case</span>" +
       "<h1>" + esc(p.name) + '</h1><span class="price">' + money(v.price) + "</span><p>" + esc(p.desc) + "</p>" +
-      '<div class="fits"><label class="label" for="model">Your phone</label><select id="model">' + modelOptions(p.variants, v.model) + "</select></div>" +
+      '<div class="fits"><span class="label">Your phone</span>' + picker("model", p.variants, v.model) + "</div>" +
       '<a class="btn" href="' + amazon(v) + '" target="_blank" rel="noopener">Buy on Amazon ↗</a>' +
       '<p class="buy-note">Opens the Amazon listing for ' + esc(v.model) + ". Payment and delivery are handled by Amazon.</p>" +
       '<dl class="specs"><dt>Style</dt><dd>' + (p.line === "magsafe" ? "Magnetic, MagSafe compatible liquid glitter" : "Liquid glitter") + "</dd>" +
@@ -256,6 +276,17 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button");
     if (t && t.hasAttribute("data-line")) { view.line = t.getAttribute("data-line"); render(); }
+    else if (t && t.hasAttribute("data-brand")) {   /* 换品牌：详情页直接换成该品牌最新的机型，其他页面清空已选机型 */
+      var which = t.parentNode.parentNode.getAttribute("data-picker"), y = window.scrollY;
+      view.brand = t.getAttribute("data-brand");
+      if (which === "model") {
+        var cur = find((location.hash || "").slice(3));
+        var next = cur && cur.variants.filter(function (v) { return v.brand === view.brand; })[0];
+        if (next) view.model = next.model;
+      } else if (brandOf(ALL_MODELS, view.model) !== view.brand) view.model = "";
+      render(); window.scrollTo(0, y);
+      var again = document.querySelector('[data-picker="' + which + '"] [aria-pressed="true"]'); if (again) again.focus();
+    }
     else if (t && t.hasAttribute("data-shot")) {   /* 点小图换大图 */
       var big = document.getElementById("shot");
       big.src = t.getAttribute("data-shot"); big.alt = t.getAttribute("data-alt");
@@ -264,8 +295,8 @@
   });
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (t.id === "phone" || t.id === "model") { view.model = t.value; render(); }
-    else if (t.id === "finder" && t.value) { view.model = t.value; view.line = "all"; location.hash = "#shop"; }
+    if (t.id === "phone" || t.id === "model") { var y = window.scrollY; view.model = t.value; if (t.value) view.brand = brandOf(ALL_MODELS, t.value); render(); window.scrollTo(0, y); }
+    else if (t.id === "finder" && t.value) { view.model = t.value; view.brand = brandOf(ALL_MODELS, t.value); view.line = "all"; location.hash = "#shop"; }
   });
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
 
