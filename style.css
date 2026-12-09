@@ -84,9 +84,10 @@ button { font: inherit; color: inherit; }
 /* 首页主视觉 */
 .hero { position: relative; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-block: 72px; }
+.hero-row { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-block: 72px; }
 .hero-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: clamp(28px, 5vw, 56px); border-radius: 40px; min-width: 0; }
-.hero-panel h1 { font-size: clamp(2.7rem, 6.4vw, 5rem); }
+.hero-panel h1 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); }
+.hero-panel h1 span { display: block; }
 .hero-panel p { font-size: 1.12rem; max-width: 30em; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hint { font-size: .85rem; color: var(--muted); }
@@ -137,6 +138,7 @@ button { font: inherit; color: inherit; }
 /* 卖点 */
 .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 24px; }
 .perks div { padding: 24px 26px; border-radius: 28px; }
+.perks svg { display: block; color: var(--pop); margin-bottom: 12px; }
 .perks strong { display: block; font-size: 1.12rem; font-weight: 500; }
 .perks span { color: var(--muted); font-size: .96rem; }
 
@@ -158,8 +160,8 @@ button { font: inherit; color: inherit; }
 .gallery { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .gallery-main { border-radius: 40px; overflow: hidden; background: #ffffff; border: 1px solid var(--glass-edge); box-shadow: var(--shadow); }
 .gallery-main img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
-.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background: #ffffff; cursor: pointer; line-height: 0; opacity: .75; transition: opacity .2s; }
+.thumbs { display: flex; gap: 8px; }
+.thumbs button { flex: 1 1 0; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background: #ffffff; cursor: pointer; line-height: 0; opacity: .75; transition: opacity .2s; }
 .thumbs button:hover, .thumbs button[aria-current] { opacity: 1; }
 .thumbs button[aria-current] { border-color: var(--accent); }
 .thumbs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
@@ -169,7 +171,14 @@ button { font: inherit; color: inherit; }
 .looks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .looks img, .rail-item img { display: block; width: 100%; height: auto; }
 .looks img { border-radius: 24px; box-shadow: var(--shadow); }
-.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 22px; margin: -4px; scrollbar-width: thin; }
+/* 横向滑动区：左右各留 16px 给阴影，再用负边距拉回，这样第一张图和上下内容对齐；滚动条隐藏 */
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 4px 16px 34px; margin: -4px -16px -18px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail-nav { display: none; gap: 8px; }
+.rail-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-edge); background: var(--glass-strong); cursor: pointer; font-size: 1.1rem; line-height: 1; transition: transform .15s; }
+.rail-nav button:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .rail-nav { display: flex; } .swipe { display: none; } }
+@media (hover: none) { .hint { display: none; } }
 .rail-item { position: relative; flex: 0 0 min(78%, 700px); scroll-snap-align: start; border-radius: 28px; overflow: hidden; box-shadow: 0 14px 30px rgba(90, 60, 160, .16); text-decoration: none; line-height: 0; }
 .rail-item span { position: absolute; left: 16px; bottom: 16px; padding: 8px 18px; border-radius: 999px; background: var(--glass-strong); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .8rem; font-weight: 500; line-height: 1.4; text-transform: uppercase; letter-spacing: .12em; }
 .detail-info { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; min-width: 0; padding: clamp(24px, 4vw, 44px); border-radius: 40px; }
@@ -186,7 +195,13 @@ button { font: inherit; color: inherit; }
 
 /* 页脚 */
 .site-footer { border-top: 1px solid var(--glass-edge); margin-top: 40px; background: var(--glass); }
-.footer-row { display: flex; flex-direction: column; gap: 4px; padding-block: 28px; font-size: .88rem; }
+.footer-row { display: flex; flex-direction: column; gap: 6px; padding-block: 32px; font-size: .88rem; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; margin-bottom: 14px; }
+.footer-top .logo { font-size: 1.15rem; margin-right: 0; }
+.footer-top .logo img { width: 32px; height: 32px; }
+.footer-nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.footer-nav a { text-decoration: none; font-weight: 400; padding-block: 6px; }
+.footer-nav a:hover { text-decoration: underline; }
 .footer-row p:empty { display: none; }
 
 @media (max-width: 900px) {
@@ -196,6 +211,14 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 26px 14px; }
   .hero-row { grid-template-columns: 1fr; padding-block: 36px; gap: 28px; }
+  .hero-panel h1 { font-size: clamp(2rem, 9.4vw, 3.6rem); }
+  /* 手机顶栏压成一行：Logo 本身就能回首页，所以收起 Home，Amazon store 缩写成 Amazon */
+  .header-row { flex-wrap: nowrap; padding-block: 10px; gap: 12px; }
+  .logo { font-size: 1.15rem; gap: 9px; white-space: nowrap; }
+  .logo img { width: 32px; height: 32px; }
+  .nav { gap: 16px; flex-wrap: nowrap; white-space: nowrap; }
+  .nav-home, .nav-long { display: none; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
   .hero-video { order: -1; }
   .story { grid-template-columns: 1fr; gap: 24px; }
   .hero-panel, .gallery-main, .detail-info, .cta, .hero-video, .story-video { border-radius: 28px; }
@@ -209,5 +232,5 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   body { animation: none; }
-  .card-art .photo, .btn, .swatch, .thumbs button { transition: none; }
+  .card-art .photo, .btn, .swatch, .thumbs button, .rail-nav button { transition: none; }
 }

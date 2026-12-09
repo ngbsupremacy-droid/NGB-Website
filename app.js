@@ -60,12 +60,18 @@
   }
   function thumb(p) {
     var ph = view.model ? photosFor(p, view.model) : null;
-    if (ph && ph.own === "full" && view.model !== GENERIC) return '<img class="photo" src="' + ph.list[0].src + '" alt="' + esc(p.name + " liquid glitter case for " + view.model) + '" width="1000" height="1000" loading="lazy">';
+    if (ph && ph.own === "full" && view.model !== GENERIC) return '<img class="photo" src="' + ph.list[0].src + '" alt="' + esc(p.name + " liquid glitter case for " + label(view.model)) + '" width="1000" height="1000" loading="lazy">';
     return '<img class="photo" src="' + src(p, "thumb") + '" alt="' + esc(p.name) + ' liquid glitter case" width="560" height="560" loading="lazy">';
   }
 
   function variant(p, model) { return p.variants.filter(function (v) { return v.model === model; })[0]; }
   function amazon(v) { return "https://www.amazon.com/dp/" + v.asin; }
+  /* 机型名称只在显示时整理写法（数据里的原名不动，图片和链接都靠原名对应） */
+  var NICE = { "iPhone 5/5S/SE 1st Gen 2016": "iPhone 5 / 5s / SE (1st Gen)", "iPhone 8 Plus/7 Plus/6S Plus/6 Plus": "iPhone 8 Plus / 7 Plus / 6s Plus / 6 Plus",
+    "iPhone SE (3rd/2nd Gen)/8/7/6/6S": "iPhone SE (3rd/2nd Gen) / 8 / 7 / 6s / 6", "iPhone Xs / iPhone X (10)": "iPhone Xs / X" };
+  function label(m) {
+    return NICE[m] || m.replace(/\+ Plus/g, "+").replace(/ \/ iPhone /g, " / ").replace(/(\S)\/(?!\d(?:st|nd|rd|th))(\S)/g, "$1 / $2");
+  }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
   /* 机型下拉菜单：按品牌分组 */
   /* ---------- 机型选择：先选品牌，再选机型（新款在前） ---------- */
@@ -88,14 +94,19 @@
   /* id: 下拉菜单的名字；list: 可选的机型；selected: 已选机型；first: 没选时显示的文字（留空表示必须选一个） */
   function picker(id, list, selected, first) {
     var brands = BRANDS.filter(function (b) { return list.some(function (v) { return v.brand === b; }); });
-    var brand = brandOf(list, selected) || (brands.indexOf(view.brand) >= 0 ? view.brand : brands[0]);
-    var seen = {}, models = list.filter(function (v) { if (v.brand !== brand || seen[v.model]) return false; seen[v.model] = 1; return true; });
+    /* 没选品牌时（只在首页和商品列表页会出现）：品牌按钮都不亮，下拉菜单按品牌分组列出全部机型 */
+    var brand = brandOf(list, selected) || (brands.indexOf(view.brand) >= 0 ? view.brand : (first ? "" : brands[0]));
+    function options(b) {
+      var seen = {};
+      return list.filter(function (v) { if (v.brand !== b || seen[v.model]) return false; seen[v.model] = 1; return true; }).map(function (v) {
+        return '<option value="' + esc(v.model) + '"' + (v.model === selected ? " selected" : "") + ">" + esc(label(v.model)) + "</option>";
+      }).join("");
+    }
     return '<div class="picker" data-picker="' + id + '"><div class="brands" role="group" aria-label="Phone brand">' + brands.map(function (b) {
       return '<button type="button" class="chip" data-brand="' + esc(b) + '" aria-pressed="' + (b === brand) + '">' + esc(b) + "</button>";
-    }).join("") + '</div><select id="' + id + '" aria-label="' + esc(brand) + ' model">' +
-      (first ? '<option value="">' + first + "</option>" : "") + models.map(function (v) {
-        return '<option value="' + esc(v.model) + '"' + (v.model === selected ? " selected" : "") + ">" + esc(v.model) + "</option>";
-      }).join("") + "</select></div>";
+    }).join("") + '</div><select id="' + id + '" aria-label="' + esc(brand || "Phone") + ' model">' +
+      (first ? '<option value="">' + esc(first) + "</option>" : "") +
+      (brand ? options(brand) : brands.map(function (b) { return '<optgroup label="' + esc(b) + '">' + options(b) + "</optgroup>"; }).join("")) + "</select></div>";
   }
   var ALL_MODELS = (function () {
     var seen = {}, out = [];
@@ -108,7 +119,7 @@
     return '<span class="price">' + (v ? money(v.price) : "from " + money(p.from)) + "</span>";
   }
   function card(p) {
-    if (p.soon) return '<a class="card" href="#p-' + p.id + '"><div class="card-art"><span class="tag">Coming soon</span>' + thumb(p) + "</div><h3>" + esc(p.name) + '</h3><span class="fit-count">Coming soon</span></a>';
+    if (p.soon) return '<a class="card" href="#p-' + p.id + '"><div class="card-art"><span class="tag">Coming soon</span>' + thumb(p) + "</div><h3>" + esc(p.name) + '</h3><span class="fit-count">New color</span></a>';
     return '<a class="card" href="#p-' + p.id + '">' +
       '<div class="card-art">' + thumb(p) + "</div>" +
       "<h3>" + esc(p.name) + "</h3>" + cardPrice(p) +
@@ -117,31 +128,50 @@
   function swatch(p) {
     return '<img class="swatch" src="' + src(p, "swatch") + '" alt="" width="200" height="200" loading="lazy">';
   }
+  function icon(d) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var PERKS = '<div class="perks">' +
-    "<div><strong>Glitter that really moves</strong><span>Liquid inside the case lets every flake float and settle.</span></div>" +
-    "<div><strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
-    "<div><strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
+    "<div>" + icon('<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 16.5c.2 1.6.9 2.3 2.5 2.5-1.600.2-2.300.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/>') + "<strong>Glitter that really moves</strong><span>Liquid inside the case lets every flake float and settle.</span></div>" +
+    "<div>" + icon('<path d="M4 9h16v11H4z"/><path d="M2.5 5.5h19V9h-19z"/><path d="M12 5.5V20"/><path d="M12 5.5c-1.2-2.6-4.6-3.2-4.6-1.1 0 1.3 2.6 1.1 4.6 1.1zm0 0c1.2-2.6 4.6-3.2 4.6-1.1 0 1.3-2.6 1.1-4.6 1.1z"/>') + "<strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
+    "<div>" + icon('<path d="M6 8h12l1 12.5H5z"/><path d="M9 10.5V6.500a3 3 0 0 1 6 0v4"/>') + "<strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
 
   /* 视频：静音自动循环播放；如果访客的设备设置了“减少动态效果”，改为手动点击播放 */
-  var CALM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CALM = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(navigator.connection && navigator.connection.saveData);
+  var WATCH = !!window.IntersectionObserver;   /* 视频滚动到眼前才开始下载和播放，滚走就暂停，省流量 */
   function video(name, label) {
-    return '<video src="media/' + name + '.mp4" poster="media/' + name + '.jpg" aria-label="' + esc(label) + '" muted loop playsinline preload="metadata"' + (CALM ? " controls" : " autoplay") + "></video>";
+    return '<video src="media/' + name + '.mp4" poster="media/' + name + '.jpg" aria-label="' + esc(label) + '" muted loop playsinline preload="none"' + (CALM ? " controls" : WATCH ? "" : " autoplay") + "></video>";
+  }
+  function startVideos() {
+    if (CALM || !WATCH) return;
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) { e.target.pause(); return; }
+        var playing = e.target.play(); if (playing && playing.catch) playing.catch(function () {});
+      });
+    }, { threshold: 0.25 });
+    [].forEach.call(document.querySelectorAll("video"), function (v) { io.observe(v); });
+  }
+  /* 横向滑动区的标题：手机上提示滑动，电脑上给左右箭头 */
+  function railHead(title) {
+    return '<div class="section-head"><h2>' + title + '</h2><span class="muted swipe">Swipe to explore</span>' +
+      '<span class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous">←</button><button type="button" data-rail="1" aria-label="Next">→</button></span></div>';
   }
 
   /* ---------- 页面 ---------- */
   function home() {
     var f = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
+    /* 首页的推荐商品始终显示通用图和起步价，不受之前选过的机型影响 */
+    var chosen = view.model; view.model = ""; var favorites = f.map(card).join(""); view.model = chosen;
     return '<section class="hero" id="hero"><canvas id="glitter" aria-hidden="true"></canvas><div class="wrap hero-row">' +
-      '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
+      '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1><span>" + esc(SHOP.slogan).replace(/\. /g, ".</span> <span>") + "</span></h1><p>" + esc(SHOP.intro) + "</p>" +
       '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Amazon store ↗</a></div>' +
-      '<span class="hint">Move your cursor or drag a finger across the glitter to stir it.</span></div>' +
+      '<span class="hint">Move your cursor across the glitter to stir it.</span></div>' +
       '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
       '<div class="wrap">' +
       '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + LIVE.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
       picker("finder", ALL_MODELS, "", "Choose your model") + "</section>" +
-      '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
-      '<div class="grid">' + f.map(card).join("") + "</div></section>" +
-      '<section class="section"><div class="section-head"><h2>Every color has a story</h2><span class="muted">Swipe to explore</span></div><div class="rail">' +
+      '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all colors</a></div>' +
+      '<div class="grid">' + favorites + "</div></section>" +
+      '<section class="section">' + railHead("Every color has a story") + '<div class="rail">' +
       PRODUCTS.filter(function (p) { return p.scenes; }).map(function (p) {
         return '<a class="rail-item" href="#p-' + p.id + '"><img src="' + src(p, "a2") + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy"><span>' + esc(p.name) + (p.soon ? " · Coming soon" : " →") + "</span></a>";
       }).join("") + "</div></section>" +
@@ -157,19 +187,23 @@
 
   function shop() {
     var list = PRODUCTS.filter(function (p) {
-      return (view.line === "all" || p.line === view.line) && (view.model ? variant(p, view.model) : true);
+      if (view.line !== "all" && p.line !== view.line) return false;
+      if (view.model) return variant(p, view.model);
+      return !view.brand || p.variants.some(function (v) { return v.brand === view.brand; });
     });
-    return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
+    var title = view.model ? "Cases for " + label(view.model) : view.brand ? "Cases for " + view.brand : "All cases";
+    document.title = title + " | " + SHOP.name;
+    return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + esc(title) + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
       '<div class="filters">' +
-      picker("phone", ALL_MODELS, view.model, "All models") + "</div>" +
+      picker("phone", ALL_MODELS, view.model, view.brand ? "All " + view.brand + " models" : "All models") + "</div>" +
       (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No ' + (LINES[view.line] || "") + " cases for this phone yet. Try another style or phone.</p>") +
       "</section></div>";
   }
 
   function detail(p) {
     if (p.soon) return soon(p);
-    var v = (view.model && variant(p, view.model)) || p.variants[0];
-    var ph = photosFor(p, v.model);
+    var v = (view.model && variant(p, view.model)) || p.variants.filter(function (x) { return x.brand === view.brand; })[0] || p.variants[0];
+    var ph = photosFor(p, v.model), name = esc(label(v.model));
     var more = LIVE.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
     var box = p.line === "magsafe" ? "Screen protector and wrist strap with most models" : "Screen protector, ring holder and wrist strap with most models";
     return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
@@ -177,19 +211,19 @@
       (ph.list.length > 1 ? '<div class="thumbs">' + ph.list.map(function (x, i) {
         return '<button type="button" data-shot="' + x.src + '" data-alt="' + esc(p.name + " " + SHOT_ALT[x.n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[x.n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + x.src + '" alt="" width="1000" height="1000" loading="lazy"></button>';
       }).join("") + "</div>" : "") +
-      '<p class="photo-note">' + (ph.own === "full" ? "Photos show the case for " + esc(v.model) + "." :
-        ph.own === "part" ? "The first photo shows the case for " + esc(v.model) + ". The other photos show another phone model, so the camera cutout differs." :
-        "Photos show another phone model. The camera cutout on yours will match " + esc(v.model) + ".") + "</p></div>" +
+      '<p class="photo-note">' + (ph.own === "full" ? "Photos show the case for " + name + "." :
+        ph.own === "part" ? "The first photo shows the case for " + name + ". The other photos show another phone model, so the camera cutout differs." :
+        "Photos show another phone model. The camera cutout on yours will match " + name + ".") + "</p></div>" +
       '<div class="glass detail-info"><span class="eyebrow">' + LINES[p.line] + " case</span>" +
       "<h1>" + esc(p.name) + '</h1><span class="price">' + money(v.price) + "</span><p>" + esc(p.desc) + "</p>" +
       '<div class="fits"><span class="label">Your phone</span>' + picker("model", p.variants, v.model) + "</div>" +
       '<a class="btn" href="' + amazon(v) + '" target="_blank" rel="noopener">Buy on Amazon ↗</a>' +
-      '<p class="buy-note">Opens the Amazon listing for ' + esc(v.model) + ". Payment and delivery are handled by Amazon.</p>" +
+      '<p class="buy-note">Opens the Amazon listing for ' + name + ". Payment and delivery are handled by Amazon.</p>" +
       '<dl class="specs"><dt>Style</dt><dd>' + (p.line === "magsafe" ? "Magnetic, MagSafe compatible liquid glitter" : "Liquid glitter") + "</dd>" +
       "<dt>Color on Amazon</dt><dd>" + esc(p.color) + "</dd><dt>In the box</dt><dd>" + box + "</dd>" +
       "<dt>Available for</dt><dd>" + plural(p.variants.length, "phone model") + "</dd></dl></div></div></section>" +
       scenes(p) +
-      (more.length ? '<section class="section"><div class="section-head"><h2>More colors' + (view.model ? " for " + esc(view.model) : "") + '</h2><a href="#shop">See all</a></div>' +
+      (more.length ? '<section class="section"><div class="section-head"><h2>More colors' + (view.model ? " for " + esc(label(view.model)) : "") + '</h2><a href="#shop">See all</a></div>' +
       '<div class="grid">' + more.map(card).join("") + "</div></section>" : "") + "</div>";
   }
 
@@ -201,7 +235,7 @@
       '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + ph.list[0].src + '" alt="' + esc(p.name + " " + SHOT_ALT[ph.list[0].n]) + '" width="1100" height="1100"></div>' +
       '<div class="thumbs">' + ph.list.map(function (x, i) {
         return '<button type="button" data-shot="' + x.src + '" data-alt="' + esc(p.name + " " + SHOT_ALT[x.n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[x.n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + x.src + '" alt="" width="1100" height="1100" loading="lazy"></button>';
-      }).join("") + '</div><p class="photo-note">Photos show the case for ' + GENERIC + ".</p></div>" +
+      }).join("") + '</div><p class="photo-note">Photos show the case for ' + esc(label(GENERIC)) + ".</p></div>" +
       '<div class="glass detail-info"><span class="eyebrow">New color</span><h1>' + esc(p.name) + '</h1><span class="soon-badge">Coming soon</span><p>' + esc(p.desc) + "</p>" +
       '<p class="buy-note">This color is on its way to our Amazon store. Check back soon, or browse the colors you can order today.</p>' +
       '<a class="btn" href="#shop">Shop available colors</a>' +
@@ -217,7 +251,7 @@
     var top = "", life = "";
     for (var i = 1; i <= p.scenes; i++) { if (i <= 4) top += pic(i); else life += '<div class="rail-item">' + pic(i) + "</div>"; }
     return '<section class="section"><div class="section-head"><h2>A closer look</h2></div><div class="looks">' + top + "</div></section>" +
-      (life ? '<section class="section"><div class="section-head"><h2>Made for everyday moments</h2><span class="muted">Swipe to explore</span></div><div class="rail">' + life + "</div></section>" : "");
+      (life ? '<section class="section">' + railHead("Made for everyday moments") + '<div class="rail">' + life + "</div></section>" : "");
   }
 
   /* 首页的互动亮片：鼠标或手指划过时亮片会被搅动 */
@@ -262,10 +296,10 @@
   function render() {
     var r = (location.hash || "#home").slice(1) || "home", html, nav = "home";
     if (r === "shop") { html = shop(); nav = "shop"; }
-    else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; }
-    else html = home();
+    else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; document.title = find(r.slice(2)).name + " liquid glitter phone case | " + SHOP.name; }
+    else { html = home(); document.title = SHOP.name + " | Liquid glitter phone cases"; }
     app.innerHTML = html;
-    startGlitter();
+    startGlitter(); startVideos();
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === nav) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -277,15 +311,22 @@
     var t = e.target.closest("button");
     if (t && t.hasAttribute("data-line")) { view.line = t.getAttribute("data-line"); render(); }
     else if (t && t.hasAttribute("data-brand")) {   /* 换品牌：详情页直接换成该品牌最新的机型，其他页面清空已选机型 */
-      var which = t.parentNode.parentNode.getAttribute("data-picker"), y = window.scrollY;
-      view.brand = t.getAttribute("data-brand");
-      if (which === "model") {
+      var which = t.parentNode.parentNode.getAttribute("data-picker"), y = window.scrollY, b = t.getAttribute("data-brand");
+      /* 首页和列表页：再点一次已选中的品牌就取消，回到全部品牌 */
+      var off = which !== "model" && t.getAttribute("aria-pressed") === "true";
+      view.brand = off ? "" : b;
+      if (off) view.model = "";
+      else if (which === "model") {
         var cur = find((location.hash || "").slice(3));
         var next = cur && cur.variants.filter(function (v) { return v.brand === view.brand; })[0];
         if (next) view.model = next.model;
       } else if (brandOf(ALL_MODELS, view.model) !== view.brand) view.model = "";
       render(); window.scrollTo(0, y);
-      var again = document.querySelector('[data-picker="' + which + '"] [aria-pressed="true"]'); if (again) again.focus();
+      var again = document.querySelector('[data-picker="' + which + '"] [data-brand="' + b + '"]'); if (again) again.focus();
+    }
+    else if (t && t.hasAttribute("data-rail")) {   /* 左右箭头：滚动旁边的横向滑动区 */
+      var rail = t.closest("section").querySelector(".rail");
+      rail.scrollBy({ left: Number(t.getAttribute("data-rail")) * rail.clientWidth * 0.8, behavior: "smooth" });
     }
     else if (t && t.hasAttribute("data-shot")) {   /* 点小图换大图 */
       var big = document.getElementById("shot");
@@ -301,9 +342,10 @@
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
 
   /* ---------- 启动 ---------- */
-  document.title = SHOP.name;
   document.getElementById("logo").textContent = SHOP.name;
   document.getElementById("store-link").href = SHOP.amazonStore;
+  document.getElementById("footer-store").href = SHOP.amazonStore;
+  document.getElementById("footer-brand").textContent = SHOP.name;
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
   document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices are from our Amazon listings as of " + SHOP.pricesAsOf + " and may have changed.";
