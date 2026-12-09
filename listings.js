@@ -3,205 +3,205 @@ window.LISTINGS = {
  "glitter|Aqua/Purple": [
   {
    "asin": "B0HF6P6Q9T",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro",
    "price": 12.98
   },
   {
    "asin": "B0HF6D6LHF",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJDBM36",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 13.98
   },
   {
    "asin": "B0FHJG2DK3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro",
    "price": 9.98
   },
   {
    "asin": "B0FHJGJPL2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJF2WF1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 12.98
   },
   {
    "asin": "B0FBHL6QPC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 12.98
   },
   {
    "asin": "B0FBHRW9HH",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHZGCW7",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBH78PK4",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0CNG4331B",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15",
    "price": 12.98
   },
   {
    "asin": "B0CGY3BQVK",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHGP71J",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 12.98
   },
   {
    "asin": "B0DNGXJZ4Q",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0BS76H9RD",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 12.98
   },
   {
    "asin": "B0BBJYZLX3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Plus",
    "price": 12.98
   },
   {
    "asin": "B0BBKP3XNT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro",
    "price": 12.98
   },
   {
    "asin": "B0CTP1G19D",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 13.98
   },
   {
    "asin": "B0CMFZQLW5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 12.98
   },
   {
    "asin": "B0FBJ2YQLF",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro",
    "price": 12.98
   },
   {
    "asin": "B0CRX95TWG",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09P3LC6G2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 12.98
   },
   {
    "asin": "B098SJHQZ6",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 12.98
   },
   {
    "asin": "B09C16B5PV",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09D2R6LXM",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 12.98
   },
   {
    "asin": "B0FBLH6M8Z",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 12.98
   },
   {
    "asin": "B098SPZW2B",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0FHJ9H2PB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 9.98
   },
   {
    "asin": "B0973L86LB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 12.98
   },
   {
    "asin": "B09J1TV5PR",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 5/5S/SE 1st Gen 2016",
    "price": 9.98
   },
   {
    "asin": "B0973LFXPB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 12.98
   },
   {
    "asin": "B0FHJD7DRW",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B09C16VJWT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 13.98
   },
   {
    "asin": "B09C16QPWS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 12.98
   },
@@ -477,7 +477,7 @@ window.LISTINGS = {
   },
   {
    "asin": "B0935LPDH8",
-   "brand": "Other",
+   "brand": "Apple",
    "model": "iPod Touch (7th/6th Gen)",
    "price": 9.98
   }
@@ -485,181 +485,181 @@ window.LISTINGS = {
  "glitter|Crystal Gem": [
   {
    "asin": "B0HF6PBTL6",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJDNM5B",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 13.98
   },
   {
    "asin": "B0FHJFKHNK",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 12.98
   },
   {
    "asin": "B0FBH78CSG",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 12.98
   },
   {
    "asin": "B0FBJ3LWFR",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHSHQTS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHRXWGX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0CGW1GCVW",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15",
    "price": 12.98
   },
   {
    "asin": "B0FBHTGJ6Y",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHL24VP",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBJ64VWL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0C5KQSDC6",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 14.98
   },
   {
    "asin": "B0FBJ2ZRKD",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHKQTTC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro",
    "price": 12.98
   },
   {
    "asin": "B0CTNK4FTS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0CHGK5RVQ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 12.98
   },
   {
    "asin": "B0CHH7FY9C",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0BHV5PVJC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FFJF21R8",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 14.98
   },
   {
    "asin": "B0FFPT31XH",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FFK5L3C2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 9.98
   },
   {
    "asin": "B0FBLH9FKX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 13.98
   },
   {
    "asin": "B0FFJD17DX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJBZ88P",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 12.98
   },
   {
    "asin": "B0FFKPFB5X",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FFLK5N88",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 5/5S/SE 1st Gen 2016",
    "price": 12.98
   },
   {
    "asin": "B09J1TLVQT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 13.98
   },
   {
    "asin": "B0FHJC3157",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B0FHJC44BL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 12.98
   },
   {
    "asin": "B0FFPS5SK5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 12.98
   },
@@ -827,7 +827,7 @@ window.LISTINGS = {
   },
   {
    "asin": "B094XDG3W4",
-   "brand": "Other",
+   "brand": "Apple",
    "model": "iPod Touch (7th/6th Gen)",
    "price": 12.98
   }
@@ -835,205 +835,205 @@ window.LISTINGS = {
  "glitter|Pink/Aqua": [
   {
    "asin": "B0HF6CQK1J",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro",
    "price": 9.98
   },
   {
    "asin": "B0HF6PWMQ2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0FHJ7ZVWL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 9.98
   },
   {
    "asin": "B0FHJDPCCM",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro",
    "price": 9.98
   },
   {
    "asin": "B0FHJGHGL5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0FHJG7RJ2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 9.98
   },
   {
    "asin": "B0F8GCRVN4",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 9.98
   },
   {
    "asin": "B0F8KVYQHV",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 9.98
   },
   {
    "asin": "B0F8KQ52CV",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 9.98
   },
   {
    "asin": "B0F8KLGJ84",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0CGVWTJKN",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15",
    "price": 9.98
   },
   {
    "asin": "B0DDRD2NZ2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 9.98
   },
   {
    "asin": "B0F8K8H7WY",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 9.98
   },
   {
    "asin": "B0DXQYHD7K",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0C8W8Y9XR",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 9.98
   },
   {
    "asin": "B0BBKGPFLX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Plus",
    "price": 9.98
   },
   {
    "asin": "B0BBK2ZSJL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro",
    "price": 9.98
   },
   {
    "asin": "B0BBL9JJJY",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B0BQSQNFJP",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 9.98
   },
   {
    "asin": "B0B75VF9FW",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro",
    "price": 9.98
   },
   {
    "asin": "B0CRWSZY6C",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B09K3G7MHJ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 9.98
   },
   {
    "asin": "B098SR7L95",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 9.98
   },
   {
    "asin": "B09C15YCM7",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09D3987FT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 9.98
   },
   {
    "asin": "B0FBLHSC24",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 9.98
   },
   {
    "asin": "B098SN4C1N",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 9.98
   },
   {
    "asin": "B09C17T2B4",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 9.98
   },
   {
    "asin": "B0973LCDF1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 9.98
   },
   {
    "asin": "B09J1TL4XC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 5/5S/SE 1st Gen 2016",
    "price": 9.98
   },
   {
    "asin": "B0973JB1ZF",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 9.98
   },
   {
    "asin": "B0FHJ93GJQ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B09HL8XD3B",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 9.98
   },
   {
    "asin": "B09C17T7S9",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 9.98
   },
@@ -1321,7 +1321,7 @@ window.LISTINGS = {
   },
   {
    "asin": "B093684ZGX",
-   "brand": "Other",
+   "brand": "Apple",
    "model": "iPod Touch (7th/6th Gen)",
    "price": 9.98
   }
@@ -1329,187 +1329,187 @@ window.LISTINGS = {
  "glitter|Pink/Purple": [
   {
    "asin": "B0HF6P28TT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro",
    "price": 12.98
   },
   {
    "asin": "B0HF6KQQN7",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJDBGCC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 13.98
   },
   {
    "asin": "B0FHJDWL27",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro",
    "price": 9.98
   },
   {
    "asin": "B0FHJDKCJZ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJGSHQT",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 12.98
   },
   {
    "asin": "B0FBHKPKNJ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 12.98
   },
   {
    "asin": "B0FBH7XRGZ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 13.98
   },
   {
    "asin": "B0FBHXRW5Y",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHNLFYQ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 13.98
   },
   {
    "asin": "B0FBJ1BD2G",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15",
    "price": 12.98
   },
   {
    "asin": "B0FBHM62JS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBH7V4XN",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHBJN17",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FBHSCKHY",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 12.98
   },
   {
    "asin": "B0FBHGH4QG",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FBDMV94Q",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 12.98
   },
   {
    "asin": "B0FBHK886Y",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHY6WHJ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09K3B6639",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 14.98
   },
   {
    "asin": "B09K4PXB43",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 9.98
   },
   {
    "asin": "B09K9GMNK4",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09D2T6Y7C",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 14.98
   },
   {
    "asin": "B0FBLGVBS1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 12.98
   },
   {
    "asin": "B09H3T6H96",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJ9NX8N",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 9.98
   },
   {
    "asin": "B09KZHXLHZ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 12.98
   },
   {
    "asin": "B0973KLTMG",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 13.98
   },
   {
    "asin": "B0FHJCD6J7",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B0FHJCTTSQ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 12.98
   },
   {
    "asin": "B0BHGW1H6P",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 12.98
   },
@@ -1811,7 +1811,7 @@ window.LISTINGS = {
  "glitter|Purple": [
   {
    "asin": "B09XPN4VXW",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 12.98
   }
@@ -1819,193 +1819,193 @@ window.LISTINGS = {
  "glitter|Purple/Blue": [
   {
    "asin": "B0HF696NPB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro",
    "price": 12.98
   },
   {
    "asin": "B0HF6F1L78",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJDQN66",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 14.98
   },
   {
    "asin": "B0FHJD3SWV",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJFK99L",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 12.98
   },
   {
    "asin": "B0FBHZZNB5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 12.98
   },
   {
    "asin": "B0FBHY19Z3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHHSKW2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHL73ZF",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FBH6Q8N6",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15",
    "price": 12.98
   },
   {
    "asin": "B0FBH531J3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHT22L2",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHHQ6P4",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0C8W7X2TN",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 12.98
   },
   {
    "asin": "B0BBKNPHPC",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Plus",
    "price": 12.98
   },
   {
    "asin": "B0DDR6TKL8",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro",
    "price": 12.98
   },
   {
    "asin": "B0BBK7LMZZ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FBDJ8SM1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 12.98
   },
   {
    "asin": "B0FBHMG7BK",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBJ1CKXL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09K3BLK77",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 12.98
   },
   {
    "asin": "B098RL19DM",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 12.98
   },
   {
    "asin": "B09C146VXX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0936DV9BX",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 9.98
   },
   {
    "asin": "B0FBLG4N8V",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 12.98
   },
   {
    "asin": "B0935RJFCL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09C16B6GZ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 9.98
   },
   {
    "asin": "B0973MCVF5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 12.98
   },
   {
    "asin": "B09H3TDZZB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 14.98
   },
   {
    "asin": "B0FHJ9RCVJ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B09H3V5JYY",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 12.98
   },
   {
    "asin": "B09C16H6F1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 12.98
   },
@@ -2145,199 +2145,199 @@ window.LISTINGS = {
  "glitter|Rose Gold": [
   {
    "asin": "B0HF62RCD8",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro",
    "price": 12.98
   },
   {
    "asin": "B0HF673DRD",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 18 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJCNC3P",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17",
    "price": 12.98
   },
   {
    "asin": "B0FHJH2NS8",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro",
    "price": 9.98
   },
   {
    "asin": "B0FHJGFX5P",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJG6YN1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 17e / iPhone 16e",
    "price": 12.98
   },
   {
    "asin": "B0FBH7NBZ3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16",
    "price": 12.98
   },
   {
    "asin": "B0FBHDB679",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBH7FVGD",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBJ1BRCR",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0DDRCTXL8",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Plus",
    "price": 12.98
   },
   {
    "asin": "B0FBHBK7VM",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHGQ6PL",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 15 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0CK13DD4Z",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 14.98
   },
   {
    "asin": "B0BBKV3V46",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Plus",
    "price": 12.98
   },
   {
    "asin": "B0CHSX3QK9",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro",
    "price": 12.98
   },
   {
    "asin": "B0CTNVTHMK",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 14 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0DDRCWNKR",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Mini",
    "price": 12.98
   },
   {
    "asin": "B0B75VTCCK",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro",
    "price": 12.98
   },
   {
    "asin": "B0FBHT19RH",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 13 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09K3B5VMS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 / iPhone 12 Pro",
    "price": 12.98
   },
   {
    "asin": "B098RJL5J3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Mini",
    "price": 12.98
   },
   {
    "asin": "B0FFQ4RQJB",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 12 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B09D39FVBN",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11",
    "price": 9.98
   },
   {
    "asin": "B0FBLHW1LS",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro",
    "price": 12.98
   },
   {
    "asin": "B098S7MBKF",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 11 Pro Max",
    "price": 12.98
   },
   {
    "asin": "B0FHJBS5H1",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs / iPhone X (10)",
    "price": 12.98
   },
   {
    "asin": "B0973LDRJQ",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 13.98
   },
   {
    "asin": "B0FFL8WXF3",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone 5/5S/SE 1st Gen 2016",
    "price": 12.98
   },
   {
    "asin": "B09CG2N6M6",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
    "price": 12.98
   },
   {
    "asin": "B0FHJD6ST5",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Air",
    "price": 9.98
   },
   {
    "asin": "B0FHJCT8FW",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone XR",
    "price": 12.98
   },
   {
    "asin": "B0FFPHRF4S",
-   "brand": "iPhone",
+   "brand": "Apple",
    "model": "iPhone Xs Max",
    "price": 12.98
   },
@@ -2493,7 +2493,7 @@ window.LISTINGS = {
   },
   {
    "asin": "B08TMFJVH1",
-   "brand": "Other",
+   "brand": "Apple",
    "model": "iPod Touch (7th/6th Gen)",
    "price": 13.98
   }

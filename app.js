@@ -76,7 +76,7 @@
     }).join("");
   }
   var ALL_MODELS = (function () {
-    var brands = ["iPhone", "Samsung", "Google Pixel", "Motorola", "Other"], seen = {}, out = [];
+    var brands = ["Apple", "Samsung", "Google Pixel", "Motorola", "Other"], seen = {}, out = [];
     PRODUCTS.forEach(function (p) { p.variants.forEach(function (v) { if (!seen[v.model]) { seen[v.model] = 1; out.push(v); } }); });
     function num(v) { var m = /\d+/.exec(v.model); return m ? Number(m[0]) : 0; }
     return out.sort(function (a, b) { return brands.indexOf(a.brand) - brands.indexOf(b.brand) || num(b) - num(a) || (a.model < b.model ? -1 : 1); });

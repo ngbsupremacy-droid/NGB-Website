@@ -12,7 +12,7 @@ from pathlib import Path
 
 COLORS = ["Purple Butterfly", "Sakura Pink", "Crystal Gem", "Rose Gold", "Green/Orange",
           "Pink/Purple", "Pink/Aqua", "Aqua/Purple", "Purple/Blue", "Diamond", "Purple", "Clear"]
-BRANDS = [("iPhone", "iPhone"), ("Galaxy", "Samsung"), ("Samsung", "Samsung"),
+BRANDS = [("iPhone", "Apple"), ("iPod", "Apple"), ("iPad", "Apple"), ("Galaxy", "Samsung"), ("Samsung", "Samsung"),
           ("Pixel", "Google Pixel"), ("Motorola", "Motorola"), ("Moto", "Motorola")]
 
 # Left out of the website on purpose (owner's choice, 2026-12-02).
