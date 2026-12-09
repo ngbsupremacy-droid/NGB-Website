@@ -14,11 +14,12 @@
     var v = LISTINGS[d.key] || [];
     return {
       id: d.key.toLowerCase().replace(/[^a-z0-9]+/g, "-"), line: d.key.split("|")[0], color: d.key.split("|")[1],
-      name: d.name, featured: d.featured, tint: d.tint, glitter: d.glitter, desc: d.desc,
+      name: d.name, featured: d.featured, soon: !!d.soon && !v.length, tint: d.tint, glitter: d.glitter, desc: d.desc,
       photos: d.photos, shots: SHOTS.slice(0, d.shots || 0), scenes: d.scenes || 0,
       variants: v, from: Math.min.apply(null, v.map(function (x) { return x.price; })),
     };
-  }).filter(function (p) { return p.variants.length; });
+  }).filter(function (p) { return p.variants.length || p.soon; });
+  var LIVE = PRODUCTS.filter(function (p) { return !p.soon; });
   var COUNT = PRODUCTS.reduce(function (n, p) { return n + p.variants.length; }, 0);
 
   /* ---------- 小工具 ---------- */
@@ -87,6 +88,7 @@
     return '<span class="price">' + (v ? money(v.price) : "from " + money(p.from)) + "</span>";
   }
   function card(p) {
+    if (p.soon) return '<a class="card" href="#p-' + p.id + '"><div class="card-art"><span class="tag">Coming soon</span>' + thumb(p) + "</div><h3>" + esc(p.name) + '</h3><span class="fit-count">Coming soon</span></a>';
     return '<a class="card" href="#p-' + p.id + '">' +
       '<div class="card-art">' + thumb(p) + "</div>" +
       "<h3>" + esc(p.name) + "</h3>" + cardPrice(p) +
@@ -115,13 +117,13 @@
       '<span class="hint">Move your cursor or drag a finger across the glitter to stir it.</span></div>' +
       '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
       '<div class="wrap">' +
-      '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + PRODUCTS.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
+      '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + LIVE.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
       '<select id="finder" aria-label="Your phone">' + modelOptions(ALL_MODELS, "", "Choose your phone") + "</select></section>" +
       '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
       '<div class="grid">' + f.map(card).join("") + "</div></section>" +
       '<section class="section"><div class="section-head"><h2>Every color has a story</h2><span class="muted">Swipe to explore</span></div><div class="rail">' +
       PRODUCTS.filter(function (p) { return p.scenes; }).map(function (p) {
-        return '<a class="rail-item" href="#p-' + p.id + '"><img src="' + src(p, "a2") + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy"><span>' + esc(p.name) + " →</span></a>";
+        return '<a class="rail-item" href="#p-' + p.id + '"><img src="' + src(p, "a2") + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy"><span>' + esc(p.name) + (p.soon ? " · Coming soon" : " →") + "</span></a>";
       }).join("") + "</div></section>" +
       '<section class="section"><div class="section-head"><h2>Shop by color</h2></div><div class="swatches">' +
       PRODUCTS.map(function (p) { return '<a href="#p-' + p.id + '">' + swatch(p) + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></section>" +
@@ -135,7 +137,7 @@
 
   function shop() {
     var list = PRODUCTS.filter(function (p) {
-      return (view.line === "all" || p.line === view.line) && (!view.model || variant(p, view.model));
+      return (view.line === "all" || p.line === view.line) && (view.model ? variant(p, view.model) : true);
     });
     return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
       '<div class="filters">' +
@@ -145,9 +147,10 @@
   }
 
   function detail(p) {
+    if (p.soon) return soon(p);
     var v = (view.model && variant(p, view.model)) || p.variants[0];
     var ph = photosFor(p, v.model);
-    var more = PRODUCTS.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
+    var more = LIVE.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
     var box = p.line === "magsafe" ? "Screen protector and wrist strap with most models" : "Screen protector, ring holder and wrist strap with most models";
     return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
       '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + ph.list[0].src + '" alt="' + esc(p.name + " " + SHOT_ALT[ph.list[0].n]) + '" width="1000" height="1000"></div>' +
@@ -168,6 +171,23 @@
       scenes(p) +
       (more.length ? '<section class="section"><div class="section-head"><h2>More colors' + (view.model ? " for " + esc(view.model) : "") + '</h2><a href="#shop">See all</a></div>' +
       '<div class="grid">' + more.map(card).join("") + "</div></section>" : "") + "</div>";
+  }
+
+  /* 即将上架的颜色：有图片，没有价格和购买按钮 */
+  function soon(p) {
+    var ph = photosFor(p, "");
+    var more = LIVE.slice(0, 4);
+    return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
+      '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + ph.list[0].src + '" alt="' + esc(p.name + " " + SHOT_ALT[ph.list[0].n]) + '" width="1100" height="1100"></div>' +
+      '<div class="thumbs">' + ph.list.map(function (x, i) {
+        return '<button type="button" data-shot="' + x.src + '" data-alt="' + esc(p.name + " " + SHOT_ALT[x.n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[x.n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + x.src + '" alt="" width="1100" height="1100" loading="lazy"></button>';
+      }).join("") + '</div><p class="photo-note">Photos show the case for ' + GENERIC + ".</p></div>" +
+      '<div class="glass detail-info"><span class="eyebrow">New color</span><h1>' + esc(p.name) + '</h1><span class="soon-badge">Coming soon</span><p>' + esc(p.desc) + "</p>" +
+      '<p class="buy-note">This color is on its way to our Amazon store. Check back soon, or browse the colors you can order today.</p>' +
+      '<a class="btn" href="#shop">Shop available colors</a>' +
+      '<dl class="specs"><dt>Style</dt><dd>Liquid glitter</dd><dt>In the box</dt><dd>Screen protector, ring holder and wrist strap with most models</dd><dt>Status</dt><dd>Coming soon</dd></dl></div></div></section>' +
+      scenes(p) +
+      '<section class="section"><div class="section-head"><h2>Available now</h2><a href="#shop">See all</a></div><div class="grid">' + more.map(card).join("") + "</div></section></div>";
   }
 
   /* 详情页下方的场景横幅：前 4 张是产品特写，后面是生活场景 */

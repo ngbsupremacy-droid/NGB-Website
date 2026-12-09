@@ -18,6 +18,7 @@ window.SHOP = {
   key      对应 listings.js 里的分组，格式是「glitter|亚马逊上的颜色名」，不要改
   name     网站上显示的名称
   featured 是否显示在首页
+  soon     true 表示即将上架（没有购买按钮）
   photos   图片文件夹的名字（media/colors/ 里面），不要改
   shots    商品图张数，scenes 场景横幅张数，不要改
   tint     颜色的浅底色
@@ -46,4 +47,15 @@ window.DESIGNS = [
   { key: "glitter|Purple", photos: "pp", shots: 7, scenes: 9, name: "Purple",
     tint: "#ece2ff", glitter: ["#9a6cf0", "#c9b3ff", "#ffffff"], shape: "dot",
     desc: "All-purple liquid glitter." },
+  /* 即将上架的新颜色：soon: true 表示还没有亚马逊链接，网站上显示 Coming soon。
+     上架后重新导入商品报告，再把 soon: true 删掉即可。 */
+  { key: "glitter|Cherry Red", photos: "jh", shots: 7, scenes: 9, name: "Cherry Red", soon: true,
+    tint: "#f6d9de", glitter: ["#a3122f", "#e0486a", "#ffd0da"],
+    desc: "A deep cherry red case with red heart glitter that swirls and slowly settles." },
+  { key: "glitter|Sierra Blue", photos: "lan", shots: 7, scenes: 9, name: "Sierra Blue", soon: true,
+    tint: "#e3f0fa", glitter: ["#9cc9ea", "#cfe6f7", "#ffffff"],
+    desc: "A soft, clear sky blue with silver and blue heart glitter drifting inside." },
+  { key: "glitter|Yellow/Aqua", photos: "lh", shots: 7, scenes: 9, name: "Yellow & Aqua", soon: true,
+    tint: "#e6f7f1", glitter: ["#4fd0c8", "#f6c94a", "#fff3c2"],
+    desc: "Fresh aqua fading into sunny yellow, with golden heart glitter that drifts as you move." },
 ];
