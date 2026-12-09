@@ -1,11 +1,25 @@
-/* 网站的全部交互逻辑。一般不需要修改这个文件，改商品请看 products.js */
+/* 网站的全部交互逻辑。一般不需要修改这个文件。
+   店铺信息和颜色介绍在 products.js，机型、价格和亚马逊链接在 listings.js */
 (function () {
   "use strict";
-  var SHOP = window.SHOP, PRODUCTS = window.PRODUCTS;
+  var SHOP = window.SHOP, LISTINGS = window.LISTINGS || {};
   var app = document.getElementById("app");
-  var BRANDS = ["iPhone", "华为", "小米", "三星"];
-  var view = { brand: "all", sort: "default" };
-  var uid = 0;
+  var LINES = { glitter: "Liquid Glitter", magsafe: "MagSafe" };
+  var view = { line: "all", model: "" };
+  var SHOTS = [1, 3, 4, 5, 6, 7, 8];   /* 商品图的编号：p1.webp、p3.webp…… */
+  var SHOT_ALT = { 1: "case with screen protector, ring holder and wrist strap", 2: "compatible phone models", 3: "glitter drifting in three stages", 4: "close-up of the case edge", 5: "case lying face down on its raised edge", 6: "close-up of the cushioned corner", 7: "case held in hand", 8: "everything that comes in the box" };
+
+  /* 把颜色介绍和亚马逊商品数据合并成网站上的商品 */
+  var PRODUCTS = window.DESIGNS.map(function (d) {
+    var v = LISTINGS[d.key] || [];
+    return {
+      id: d.key.toLowerCase().replace(/[^a-z0-9]+/g, "-"), line: d.key.split("|")[0], color: d.key.split("|")[1],
+      name: d.name, featured: d.featured, tint: d.tint, glitter: d.glitter, desc: d.desc,
+      photos: d.photos, shots: SHOTS.slice(0, d.shots || 0), scenes: d.scenes || 0,
+      variants: v, from: Math.min.apply(null, v.map(function (x) { return x.price; })),
+    };
+  }).filter(function (p) { return p.variants.length; });
+  var COUNT = PRODUCTS.reduce(function (n, p) { return n + p.variants.length; }, 0);
 
   /* ---------- 小工具 ---------- */
   function esc(s) {
@@ -13,214 +27,234 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function yuan(n) { return "¥" + n; }
+  function money(n) { return "$" + Number(n).toFixed(2); }
   function find(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
-
-  /* ---------- 购物车（保存在浏览器本地） ---------- */
-  var cart = [];
-  try { cart = JSON.parse(localStorage.getItem("cart") || "[]") || []; } catch (e) { cart = []; }
-  cart = cart.filter(function (l) { return l && find(l.id) && l.qty > 0; });
-  function saveCart() {
-    try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) { /* 无法保存时仍可正常使用 */ }
-    var n = cart.reduce(function (s, l) { return s + l.qty; }, 0);
-    document.getElementById("cart-count").textContent = n;
-  }
-  function addToCart(id, model, qty) {
-    var line = cart.filter(function (l) { return l.id === id && l.model === model; })[0];
-    if (line) line.qty = Math.min(99, line.qty + qty);
-    else cart.push({ id: id, model: model, qty: qty });
-    saveCart();
-  }
-  function totals() {
-    var sub = cart.reduce(function (s, l) { return s + find(l.id).price * l.qty; }, 0);
-    var ship = sub === 0 || sub >= SHOP.freeShippingOver ? 0 : SHOP.shippingFee;
-    return { sub: sub, ship: ship, total: sub + ship };
+  /* 固定的“随机数”，保证同一个商品每次画出来的亮片位置都一样 */
+  function rng(seed) {
+    var h = 2166136261;
+    for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () {
+      h += 0x6d2b79f5; var t = h;
+      t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
 
-  /* ---------- 手机壳示意图（用代码画的占位图，之后可换成真实照片） ---------- */
-  function art(p) {
-    var k = "a" + (++uid), defs = "", over = "";
-    var body = '<rect x="10" y="10" width="180" height="380" rx="36" fill="' + p.c1 + '"/>';
-    if (p.pattern === "gradient") {
-      defs = '<linearGradient id="' + k + 'g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></linearGradient>';
-      over = '<rect width="200" height="400" fill="url(#' + k + 'g)"/>';
-    } else if (p.pattern === "stripes") {
-      defs = '<pattern id="' + k + 'p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="' + p.c2 + '"/></pattern>';
-      over = '<rect width="200" height="400" fill="url(#' + k + 'p)"/>';
-    } else if (p.pattern === "dots") {
-      defs = '<pattern id="' + k + 'p" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5" fill="' + p.c2 + '"/><circle cx="23" cy="23" r="5" fill="' + p.c2 + '"/></pattern>';
-      over = '<rect width="200" height="400" fill="url(#' + k + 'p)"/>';
-    } else if (p.pattern === "grid") {
-      defs = '<pattern id="' + k + 'p" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="' + p.c2 + '"/><rect x="30" y="30" width="30" height="30" fill="' + p.c2 + '"/></pattern>';
-      over = '<rect x="10" y="10" width="200" height="400" fill="url(#' + k + 'p)"/>';
-    } else if (p.pattern === "wave") {
-      for (var y = 60; y < 420; y += 44) {
-        over += '<path d="M0 ' + y + ' Q25 ' + (y - 22) + ' 50 ' + y + ' T100 ' + y + ' T150 ' + y + ' T200 ' + y + '" fill="none" stroke="' + p.c2 + '" stroke-width="10" stroke-linecap="round"/>';
-      }
-    } else if (p.pattern === "clear") {
-      body = '<rect x="10" y="10" width="180" height="380" rx="36" fill="' + p.c1 + '" fill-opacity=".55"/>';
-      over = '<rect x="22" y="22" width="156" height="356" rx="26" fill="none" stroke="' + p.c2 + '" stroke-width="2" stroke-dasharray="3 6"/>' +
-        '<path d="M150 40 L60 380" stroke="#ffffff" stroke-opacity=".5" stroke-width="26"/>';
-    }
-    return '<svg class="art" viewBox="0 0 200 400" role="img" aria-label="' + esc(p.name) + ' 示意图">' +
-      '<defs><clipPath id="' + k + 'c"><rect x="10" y="10" width="180" height="380" rx="36"/></clipPath>' + defs + '</defs>' +
-      body + '<g clip-path="url(#' + k + 'c)">' + over + '</g>' +
-      '<rect x="10" y="10" width="180" height="380" rx="36" fill="none" stroke="#000000" stroke-opacity=".14" stroke-width="2"/>' +
-      '<rect x="26" y="26" width="82" height="82" rx="24" fill="#000000" fill-opacity=".24"/>' +
-      '<circle cx="50" cy="50" r="15" fill="#0b0d12"/><circle cx="84" cy="50" r="15" fill="#0b0d12"/><circle cx="50" cy="84" r="15" fill="#0b0d12"/>' +
-      '<circle cx="50" cy="50" r="6" fill="#2a3350"/><circle cx="84" cy="50" r="6" fill="#2a3350"/><circle cx="50" cy="84" r="6" fill="#2a3350"/>' +
-      '<circle cx="86" cy="86" r="5" fill="#ffffff" fill-opacity=".7"/></svg>';
+  /* ---------- 商品图片：来自 media/colors/<颜色代码>/ ---------- */
+  function src(p, file) { return "media/colors/" + p.photos + "/" + file + ".webp"; }
+  /* 某个颜色在某个机型下要显示的图片。own: "full" 有整套专属图 / "part" 只有一张专属图 / "" 用通用图 */
+  var GENERIC = "iPhone 17e / iPhone 16e";   /* 通用图拍的是这个机型 */
+  function photosFor(p, model) {
+    var generic = p.shots.map(function (n) { return { n: n, src: src(p, "p" + n) }; });
+    var mine = ((window.MODEL_PHOTOS || {})[p.photos] || {})[model] || [];
+    mine = mine.map(function (x) { return { n: x[0], src: "media/models/" + x[1] + ".webp" }; });
+    if (mine.length >= 7) return { list: mine, own: "full" };
+    if (model === GENERIC && p.shots.length > 1) return { list: generic, own: "full" };
+    if (mine.length) return { list: mine.concat(generic), own: "part" };
+    return { list: generic, own: "" };
+  }
+  function thumb(p) {
+    var ph = view.model ? photosFor(p, view.model) : null;
+    if (ph && ph.own === "full" && view.model !== GENERIC) return '<img class="photo" src="' + ph.list[0].src + '" alt="' + esc(p.name + " liquid glitter case for " + view.model) + '" width="1000" height="1000" loading="lazy">';
+    return '<img class="photo" src="' + src(p, "thumb") + '" alt="' + esc(p.name) + ' liquid glitter case" width="560" height="560" loading="lazy">';
   }
 
-  function priceHtml(p) {
-    return '<span class="price">' + yuan(p.price) + (p.was ? "<s>" + yuan(p.was) + "</s>" : "") + "</span>";
+  function variant(p, model) { return p.variants.filter(function (v) { return v.model === model; })[0]; }
+  function amazon(v) { return "https://www.amazon.com/dp/" + v.asin; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  /* 机型下拉菜单：按品牌分组 */
+  function modelOptions(list, selected, first) {
+    var groups = {}, order = [];
+    list.forEach(function (v) {
+      if (!groups[v.brand]) { groups[v.brand] = []; order.push(v.brand); }
+      if (groups[v.brand].indexOf(v.model) < 0) groups[v.brand].push(v.model);
+    });
+    return (first ? '<option value="">' + first + "</option>" : "") + order.map(function (b) {
+      return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (m) {
+        return '<option value="' + esc(m) + '"' + (m === selected ? " selected" : "") + ">" + esc(m) + "</option>";
+      }).join("") + "</optgroup>";
+    }).join("");
+  }
+  var ALL_MODELS = (function () {
+    var brands = ["Apple", "Samsung", "Google Pixel", "Motorola", "Other"], seen = {}, out = [];
+    PRODUCTS.forEach(function (p) { p.variants.forEach(function (v) { if (!seen[v.model]) { seen[v.model] = 1; out.push(v); } }); });
+    function num(v) { var m = /\d+/.exec(v.model); return m ? Number(m[0]) : 0; }
+    return out.sort(function (a, b) { return brands.indexOf(a.brand) - brands.indexOf(b.brand) || num(b) - num(a) || (a.model < b.model ? -1 : 1); });
+  })();
+
+  function cardPrice(p) {
+    var v = view.model && variant(p, view.model);
+    return '<span class="price">' + (v ? money(v.price) : "from " + money(p.from)) + "</span>";
   }
   function card(p) {
     return '<a class="card" href="#p-' + p.id + '">' +
-      '<div class="card-art">' + (p.tag ? '<span class="tag">' + esc(p.tag) + "</span>" : "") + art(p) + "</div>" +
-      "<h3>" + esc(p.name) + "</h3>" +
-      '<span class="material">' + esc(p.material) + "</span>" + priceHtml(p) + "</a>";
+      '<div class="card-art">' + thumb(p) + "</div>" +
+      "<h3>" + esc(p.name) + "</h3>" + cardPrice(p) +
+      '<span class="fit-count">' + plural(p.variants.length, "phone model") + "</span></a>";
+  }
+  function swatch(p) {
+    return '<img class="swatch" src="' + src(p, "swatch") + '" alt="" width="200" height="200" loading="lazy">';
+  }
+  var PERKS = '<div class="perks">' +
+    "<div><strong>Glitter that really moves</strong><span>Liquid inside the case lets every flake float and settle.</span></div>" +
+    "<div><strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
+    "<div><strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
+
+  /* 视频：静音自动循环播放；如果访客的设备设置了“减少动态效果”，改为手动点击播放 */
+  var CALM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function video(name, label) {
+    return '<video src="media/' + name + '.mp4" poster="media/' + name + '.jpg" aria-label="' + esc(label) + '" muted loop playsinline preload="metadata"' + (CALM ? " controls" : " autoplay") + "></video>";
   }
 
   /* ---------- 页面 ---------- */
   function home() {
-    var feat = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
-    var trio = feat.slice(0, 3);
-    return '<section class="hero"><div class="wrap hero-row">' +
-      '<div class="hero-copy"><h1>' + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
-      '<div class="hero-actions"><a class="btn" href="#products">逛逛全部商品</a></div></div>' +
-      '<div class="hero-art">' + trio.map(art).join("") + "</div></div></section>" +
-      '<div class="wrap"><div class="perks">' +
-      "<div><strong>满 " + SHOP.freeShippingOver + " 元包邮</strong><span>不满时运费 " + SHOP.shippingFee + " 元</span></div>" +
-      "<div><strong>7 天无理由退换</strong><span>未使用可直接退</span></div>" +
-      "<div><strong>48 小时内发货</strong><span>下单后尽快寄出</span></div></div>" +
-      '<section class="section"><div class="section-head"><h2>店主推荐</h2><a href="#products">查看全部 ' + PRODUCTS.length + " 款</a></div>" +
-      '<div class="grid">' + feat.map(card).join("") + "</div></section></div>";
+    var f = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
+    return '<section class="hero" id="hero"><canvas id="glitter" aria-hidden="true"></canvas><div class="wrap hero-row">' +
+      '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1>" + esc(SHOP.slogan) + "</h1><p>" + esc(SHOP.intro) + "</p>" +
+      '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Amazon store ↗</a></div>' +
+      '<span class="hint">Move your cursor or drag a finger across the glitter to stir it.</span></div>' +
+      '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
+      '<div class="wrap">' +
+      '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + PRODUCTS.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
+      '<select id="finder" aria-label="Your phone">' + modelOptions(ALL_MODELS, "", "Choose your phone") + "</select></section>" +
+      '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all ' + PRODUCTS.length + " colors</a></div>" +
+      '<div class="grid">' + f.map(card).join("") + "</div></section>" +
+      '<section class="section"><div class="section-head"><h2>Every color has a story</h2><span class="muted">Swipe to explore</span></div><div class="rail">' +
+      PRODUCTS.filter(function (p) { return p.scenes; }).map(function (p) {
+        return '<a class="rail-item" href="#p-' + p.id + '"><img src="' + src(p, "a2") + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy"><span>' + esc(p.name) + " →</span></a>";
+      }).join("") + "</div></section>" +
+      '<section class="section"><div class="section-head"><h2>Shop by color</h2></div><div class="swatches">' +
+      PRODUCTS.map(function (p) { return '<a href="#p-' + p.id + '">' + swatch(p) + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></section>" +
+      PERKS +
+      '<section class="story"><div class="story-video">' + video("glitter-outdoors", "Liquid glitter cases held up outdoors") + "</div>" +
+      '<div class="story-copy"><h2>Sparkle wherever you go</h2><p>Every tilt, tap and turn sets the glitter drifting again. No two moments look the same.</p>' +
+      '<a class="btn" href="#shop">Find your color</a></div></section>' +
+      '<section class="glass cta"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
+      '<a class="btn" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></section></div>';
   }
 
-  function products() {
+  function shop() {
     var list = PRODUCTS.filter(function (p) {
-      return view.brand === "all" || p.models.some(function (m) { return m.indexOf(view.brand) === 0; });
+      return (view.line === "all" || p.line === view.line) && (!view.model || variant(p, view.model));
     });
-    if (view.sort === "asc") list.sort(function (a, b) { return a.price - b.price; });
-    if (view.sort === "desc") list.sort(function (a, b) { return b.price - a.price; });
-    var chips = ["all"].concat(BRANDS).map(function (b) {
-      return '<button class="chip" type="button" data-brand="' + b + '" aria-pressed="' + (view.brand === b) + '">' + (b === "all" ? "全部机型" : b) + "</button>";
-    }).join("");
-    function opt(v, t) { return '<option value="' + v + '"' + (view.sort === v ? " selected" : "") + ">" + t + "</option>"; }
-    return '<div class="wrap"><section class="section"><div class="section-head"><h1>全部商品</h1><span class="muted">共 ' + list.length + " 款</span></div>" +
-      '<div class="filters"><div class="chips">' + chips + "</div>" +
-      '<select id="sort" aria-label="排序">' + opt("default", "默认排序") + opt("asc", "价格从低到高") + opt("desc", "价格从高到低") + "</select></div>" +
-      (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">这个机型暂时没有商品。</p>') +
+    return '<div class="wrap"><section class="section"><div class="section-head"><h1>' + (view.model ? "Cases for " + esc(view.model) : "All cases") + '</h1><span class="muted">' + plural(list.length, "color") + "</span></div>" +
+      '<div class="filters">' +
+      '<select id="phone" aria-label="Your phone">' + modelOptions(ALL_MODELS, view.model, "All phones") + "</select></div>" +
+      (list.length ? '<div class="grid">' + list.map(card).join("") + "</div>" : '<p class="muted">No ' + (LINES[view.line] || "") + " cases for this phone yet. Try another style or phone.</p>") +
       "</section></div>";
   }
 
   function detail(p) {
-    var specs = Object.keys(p.specs).map(function (k) { return "<dt>" + esc(k) + "</dt><dd>" + esc(p.specs[k]) + "</dd>"; }).join("");
-    return '<div class="wrap"><section class="section"><a class="back" href="#products">← 返回全部商品</a>' +
-      '<div class="detail"><div class="detail-art">' + art(p) + "</div>" +
-      '<div class="detail-info"><h1>' + esc(p.name) + "</h1>" + priceHtml(p) + "<p>" + esc(p.desc) + "</p>" +
-      '<div class="field"><label for="model">选择机型</label><select id="model">' +
-      p.models.map(function (m) { return "<option>" + esc(m) + "</option>"; }).join("") + "</select></div>" +
-      '<div class="field"><span class="label">数量</span><div class="buy-row">' +
-      '<div class="qty"><button type="button" data-step="-1" aria-label="减少">−</button>' +
-      '<input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="数量">' +
-      '<button type="button" data-step="1" aria-label="增加">+</button></div>' +
-      '<button class="btn" type="button" data-add="' + p.id + '">加入购物车</button></div></div>' +
-      '<dl class="specs">' + specs + "</dl></div></div></section></div>";
+    var v = (view.model && variant(p, view.model)) || p.variants[0];
+    var ph = photosFor(p, v.model);
+    var more = PRODUCTS.filter(function (q) { return q.id !== p.id && (!view.model || variant(q, view.model)); }).slice(0, 4);
+    var box = p.line === "magsafe" ? "Screen protector and wrist strap with most models" : "Screen protector, ring holder and wrist strap with most models";
+    return '<div class="wrap"><section class="section"><a class="back" href="#shop">← Back to all cases</a>' +
+      '<div class="detail"><div class="gallery"><div class="gallery-main"><img id="shot" src="' + ph.list[0].src + '" alt="' + esc(p.name + " " + SHOT_ALT[ph.list[0].n]) + '" width="1000" height="1000"></div>' +
+      (ph.list.length > 1 ? '<div class="thumbs">' + ph.list.map(function (x, i) {
+        return '<button type="button" data-shot="' + x.src + '" data-alt="' + esc(p.name + " " + SHOT_ALT[x.n]) + '" aria-label="Photo ' + (i + 1) + ": " + SHOT_ALT[x.n] + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + x.src + '" alt="" width="1000" height="1000" loading="lazy"></button>';
+      }).join("") + "</div>" : "") +
+      '<p class="photo-note">' + (ph.own === "full" ? "Photos show the case for " + esc(v.model) + "." :
+        ph.own === "part" ? "The first photo shows the case for " + esc(v.model) + ". The other photos show another phone model, so the camera cutout differs." :
+        "Photos show another phone model. The camera cutout on yours will match " + esc(v.model) + ".") + "</p></div>" +
+      '<div class="glass detail-info"><span class="eyebrow">' + LINES[p.line] + " case</span>" +
+      "<h1>" + esc(p.name) + '</h1><span class="price">' + money(v.price) + "</span><p>" + esc(p.desc) + "</p>" +
+      '<div class="fits"><label class="label" for="model">Your phone</label><select id="model">' + modelOptions(p.variants, v.model) + "</select></div>" +
+      '<a class="btn" href="' + amazon(v) + '" target="_blank" rel="noopener">Buy on Amazon ↗</a>' +
+      '<p class="buy-note">Opens the Amazon listing for ' + esc(v.model) + ". Payment and delivery are handled by Amazon.</p>" +
+      '<dl class="specs"><dt>Style</dt><dd>' + (p.line === "magsafe" ? "Magnetic, MagSafe compatible liquid glitter" : "Liquid glitter") + "</dd>" +
+      "<dt>Color on Amazon</dt><dd>" + esc(p.color) + "</dd><dt>In the box</dt><dd>" + box + "</dd>" +
+      "<dt>Available for</dt><dd>" + plural(p.variants.length, "phone model") + "</dd></dl></div></div></section>" +
+      scenes(p) +
+      (more.length ? '<section class="section"><div class="section-head"><h2>More colors' + (view.model ? " for " + esc(view.model) : "") + '</h2><a href="#shop">See all</a></div>' +
+      '<div class="grid">' + more.map(card).join("") + "</div></section>" : "") + "</div>";
   }
 
-  function cartPage(checkout) {
-    if (!cart.length) {
-      return '<div class="wrap"><section class="section"><div class="section-head"><h1>购物车</h1></div>' +
-        '<div class="empty"><p class="muted">购物车还是空的，去挑一个喜欢的壳吧。</p><a class="btn" href="#products">去逛逛</a></div></section></div>';
+  /* 详情页下方的场景横幅：前 4 张是产品特写，后面是生活场景 */
+  function scenes(p) {
+    if (!p.scenes) return "";
+    function pic(i) { return '<img src="' + src(p, "a" + i) + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy">'; }
+    var top = "", life = "";
+    for (var i = 1; i <= p.scenes; i++) { if (i <= 4) top += pic(i); else life += '<div class="rail-item">' + pic(i) + "</div>"; }
+    return '<section class="section"><div class="section-head"><h2>A closer look</h2></div><div class="looks">' + top + "</div></section>" +
+      (life ? '<section class="section"><div class="section-head"><h2>Made for everyday moments</h2><span class="muted">Swipe to explore</span></div><div class="rail">' + life + "</div></section>" : "");
+  }
+
+  /* 首页的互动亮片：鼠标或手指划过时亮片会被搅动 */
+  var raf = 0;
+  function startGlitter() {
+    cancelAnimationFrame(raf);
+    var c = document.getElementById("glitter");
+    if (!c) return;
+    var ctx = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cols = ["#ff8fc0", "#b79cff", "#8fd3ff", "#ffd98a", "#ffffff", "#7ee8c4"];
+    var ps = [], mx = -9999, my = -9999, pmx = -9999, pmy = -9999, rand = rng("liquid");
+    function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size();
+    for (var i = 0; i < 170; i++) ps.push({ x: rand() * W, y: rand() * H, vx: 0, vy: 0, r: 1.5 + rand() * 5, c: cols[i % cols.length], star: rand() < 0.35, a: rand() * 6.28, w: 0.15 + rand() * 0.5 });
+    document.getElementById("hero").onpointermove = function (e) { var b = c.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; };
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function frame() {
+      if (!c.isConnected) return;
+      if (c.clientWidth !== W || c.clientHeight !== H) size();
+      ctx.clearRect(0, 0, W, H);
+      var dx = mx - pmx, dy = my - pmy, moved = Math.abs(dx) + Math.abs(dy) < 160;
+      pmx = mx; pmy = my;
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i], ex = p.x - mx, ey = p.y - my, d2 = ex * ex + ey * ey;
+        if (moved && d2 < 19600) { var f = (1 - d2 / 19600) * 0.3; p.vx += dx * f; p.vy += dy * f; }
+        p.vx *= 0.95; p.vy *= 0.95; p.x += p.vx; p.y += p.vy + p.w; p.a += 0.03;
+        if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+        if (p.y < -40) p.y = -12;
+        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
+        ctx.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(p.a));
+        ctx.fillStyle = p.c; ctx.beginPath();
+        if (p.star) { var r = p.r * 1.8; ctx.moveTo(p.x, p.y - r); ctx.quadraticCurveTo(p.x, p.y, p.x + r, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + r); ctx.quadraticCurveTo(p.x, p.y, p.x - r, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - r); }
+        else ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+      if (!still) raf = requestAnimationFrame(frame);
     }
-    var t = totals();
-    var lines = cart.map(function (l, i) {
-      var p = find(l.id);
-      return '<div class="line"><div class="line-art">' + art(p) + "</div>" +
-        '<div class="line-main"><a href="#p-' + p.id + '">' + esc(p.name) + '</a><span class="muted">' + esc(l.model) + "</span>" +
-        '<div class="qty"><button type="button" data-line="' + i + '" data-delta="-1" aria-label="减少">−</button>' +
-        '<input id="line-qty-' + i + '" type="number" min="1" max="99" value="' + l.qty + '" data-line-input="' + i + '" aria-label="数量">' +
-        '<button type="button" data-line="' + i + '" data-delta="1" aria-label="增加">+</button></div></div>' +
-        '<div class="line-side"><span class="price">' + yuan(p.price * l.qty) + "</span>" +
-        '<button class="link-btn" type="button" data-remove="' + i + '">删除</button></div></div>';
-    }).join("");
-    var gap = SHOP.freeShippingOver - t.sub;
-    return '<div class="wrap"><section class="section"><div class="section-head"><h1>购物车</h1></div>' +
-      '<div class="cart-layout"><div class="lines">' + lines + "</div>" +
-      '<aside class="summary"><h2>订单小计</h2>' +
-      '<div class="sum-row"><span>商品合计</span><span class="price">' + yuan(t.sub) + "</span></div>" +
-      '<div class="sum-row"><span>运费</span><span class="price">' + (t.ship ? yuan(t.ship) : "包邮") + "</span></div>" +
-      (gap > 0 ? '<p class="muted">再买 ' + yuan(gap) + " 即可包邮</p>" : "") +
-      '<div class="sum-row total"><span>应付</span><span class="price">' + yuan(t.total) + "</span></div>" +
-      '<button class="btn" type="button" data-checkout>去结算</button>' +
-      (checkout ? '<p class="notice">这是演示版，还没有接入在线支付，所以不会真的下单或扣款。</p>' : "") +
-      '<a href="#products" class="muted">继续逛逛</a></aside></div></section></div>';
+    frame();
   }
 
   /* ---------- 路由：根据网址里 # 后面的名字决定显示哪个页面 ---------- */
-  function route() { return (location.hash || "#home").slice(1) || "home"; }
-  function render(opts) {
-    var r = route(), html, nav = r;
-    if (r === "products") html = products();
-    else if (r === "cart") html = cartPage(opts && opts.checkout);
-    else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "products"; }
-    else { html = home(); nav = "home"; }
+  function render() {
+    var r = (location.hash || "#home").slice(1) || "home", html, nav = "home";
+    if (r === "shop") { html = shop(); nav = "shop"; }
+    else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; }
+    else html = home();
     app.innerHTML = html;
+    startGlitter();
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === nav) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }
 
-  var toastTimer;
-  function toast(msg) {
-    var el = document.getElementById("toast");
-    el.textContent = msg; el.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
-  }
-  function clamp(n) { n = parseInt(n, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(99, n)); }
-
-  /* ---------- 点击与输入 ---------- */
+  /* ---------- 点击与选择 ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button");
-    if (!t) return;
-    if (t.hasAttribute("data-brand")) { view.brand = t.getAttribute("data-brand"); render(); }
-    else if (t.hasAttribute("data-step")) {
-      var q = document.getElementById("qty");
-      q.value = clamp(clamp(q.value) + Number(t.getAttribute("data-step")));
+    if (t && t.hasAttribute("data-line")) { view.line = t.getAttribute("data-line"); render(); }
+    else if (t && t.hasAttribute("data-shot")) {   /* 点小图换大图 */
+      var big = document.getElementById("shot");
+      big.src = t.getAttribute("data-shot"); big.alt = t.getAttribute("data-alt");
+      [].forEach.call(t.parentNode.children, function (b) { if (b === t) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     }
-    else if (t.hasAttribute("data-add")) {
-      var qty = clamp(document.getElementById("qty").value);
-      addToCart(t.getAttribute("data-add"), document.getElementById("model").value, qty);
-      toast("已加入购物车 × " + qty);
-    }
-    else if (t.hasAttribute("data-line")) {
-      var l = cart[Number(t.getAttribute("data-line"))];
-      l.qty = clamp(l.qty + Number(t.getAttribute("data-delta")));
-      saveCart(); render();
-    }
-    else if (t.hasAttribute("data-remove")) { cart.splice(Number(t.getAttribute("data-remove")), 1); saveCart(); render(); }
-    else if (t.hasAttribute("data-checkout")) { render({ checkout: true }); }
   });
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (t.id === "sort") { view.sort = t.value; render(); }
-    else if (t.id === "qty") { t.value = clamp(t.value); }
-    else if (t.hasAttribute("data-line-input")) {
-      cart[Number(t.getAttribute("data-line-input"))].qty = clamp(t.value);
-      saveCart(); render();
-    }
+    if (t.id === "phone" || t.id === "model") { view.model = t.value; render(); }
+    else if (t.id === "finder" && t.value) { view.model = t.value; view.line = "all"; location.hash = "#shop"; }
   });
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
 
   /* ---------- 启动 ---------- */
   document.title = SHOP.name;
   document.getElementById("logo").textContent = SHOP.name;
+  document.getElementById("store-link").href = SHOP.amazonStore;
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
-  saveCart();
+  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices are from our Amazon listings as of " + SHOP.pricesAsOf + " and may have changed.";
   render();
 })();

@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NGB 手机壳</title>
+<title>NGB Supremacy</title>
+<meta name="description" content="Liquid glitter quicksand phone cases for iPhone, Samsung Galaxy and Google Pixel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap">
+<link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!--BODY-->
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="logo" href="#home" id="logo"></a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#home" data-nav="home">首页</a>
-      <a href="#products" data-nav="products">全部商品</a>
+    <a class="logo" href="#home"><img src="media/logo.png" alt="" width="40" height="40"><span id="logo"></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#shop" data-nav="shop">Shop</a>
+      <a id="store-link" target="_blank" rel="noopener">Amazon store ↗</a>
     </nav>
-    <a class="cart-link" href="#cart" data-nav="cart">购物车 <span class="cart-count" id="cart-count">0</span></a>
   </div>
 </header>
 
@@ -25,13 +28,14 @@
   <div class="wrap footer-row">
     <p id="footer-name"></p>
     <p id="footer-contact"></p>
-    <p class="muted">本页商品、价格和参数均为示例，用于演示网站效果。</p>
+    <p class="muted" id="footer-note"></p>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <!--/BODY-->
 <script src="products.js"></script>
+<script src="listings.js"></script>
+<script src="photos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
