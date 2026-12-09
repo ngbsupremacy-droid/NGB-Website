@@ -832,20 +832,6 @@ window.LISTINGS = {
    "price": 12.98
   }
  ],
- "glitter|Green/Orange": [
-  {
-   "asin": "B0HDR23Q33",
-   "brand": "iPhone",
-   "model": "iPhone 12 Pro Max",
-   "price": 12.98
-  },
-  {
-   "asin": "B0HDQX9G14",
-   "brand": "iPhone",
-   "model": "iPhone 11 Pro",
-   "price": 12.98
-  }
- ],
  "glitter|Pink/Aqua": [
   {
    "asin": "B0HF6CQK1J",

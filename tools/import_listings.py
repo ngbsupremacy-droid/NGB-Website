@@ -18,6 +18,8 @@ BRANDS = [("iPhone", "iPhone"), ("Galaxy", "Samsung"), ("Samsung", "Samsung"),
 # Left out of the website on purpose (owner's choice, 2026-12-02).
 EXCLUDE_LINES = {"magsafe"}
 EXCLUDE_MODELS = ["Razr"]
+# Discontinued colour, only leftover stock (owner's choice, 2026-12-09).
+EXCLUDE_COLORS = {"Green/Orange"}
 
 
 def parse(title):
@@ -54,7 +56,7 @@ def main(path):
         if not p:
             skipped.append(x["item-name"][:90])
             continue
-        if p[0] in EXCLUDE_LINES or any(w in p[3] for w in EXCLUDE_MODELS):
+        if p[0] in EXCLUDE_LINES or p[1] in EXCLUDE_COLORS or any(w in p[3] for w in EXCLUDE_MODELS):
             continue
         # Several listings can cover the same case; keep Amazon-fulfilled first, then the newest.
         rank = (x.get("fulfillment-channel", "").startswith("AMAZON"), x.get("open-date", ""))
