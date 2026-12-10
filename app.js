@@ -156,6 +156,8 @@
     var f = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4);
     /* 首页的推荐商品始终显示通用图和起步价，不受之前选过的机型影响 */
     var chosen = view.model; view.model = ""; var favorites = f.map(card).join(""); view.model = chosen;
+    /* 首页的 Pink & Aqua 用边钻款的主图（目前只有这个颜色有边钻款的图） */
+    favorites = favorites.replace("media/colors/fa/thumb.webp", "media/models/65c5351d16.webp");
     return '<section class="hero" id="hero"><canvas id="glitter" aria-hidden="true"></canvas><div class="wrap hero-row">' +
       '<div class="glass hero-panel"><span class="eyebrow">' + esc(SHOP.eyebrow) + "</span><h1><span>" + esc(SHOP.slogan).replace(/\. /g, ".</span> <span>") + "</span></h1><p>" + esc(SHOP.intro) + "</p>" +
       '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Amazon store ↗</a></div>' +
@@ -186,7 +188,7 @@
   /* 流沙怎么动：一张三连图配三步说明 */
   function drift() {
     return '<section class="section reveal">' + head("The liquid glitter", "Shake it. Watch it drift.", "Every case is filled with clear liquid, tiny hearts and fine glitter. Move your phone and the whole scene comes alive.") +
-      '<div class="glass drift">' + pic("drift", "Three Pink & Aqua cases showing the glitter at rest, mid-shake and settling", 1100, 620) +
+      '<div class="glass drift">' + pic("drift", "Three Pink & Aqua cases showing the glitter at rest, mid-shake and settling", 1000, 570) +
       "<ol><li><strong>At rest</strong><span>Tiny hearts gather at the base.</span></li>" +
       "<li><strong>With a shake</strong><span>Hearts and glitter swirl up through the color.</span></li>" +
       "<li><strong>A moment later</strong><span>Everything drifts down and slowly settles.</span></li></ol></div></section>";
