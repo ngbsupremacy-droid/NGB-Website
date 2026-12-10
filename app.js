@@ -442,6 +442,6 @@
   document.getElementById("footer-brand").textContent = SHOP.name;
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
-  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices are from our Amazon listings as of " + SHOP.pricesAsOf + " and may have changed.";
+  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices may vary. The Amazon listing always shows the current price.";
   render(); goTo();
 })();
