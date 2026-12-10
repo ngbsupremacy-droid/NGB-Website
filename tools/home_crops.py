@@ -5,9 +5,10 @@ C = "media/colors/"
 CROPS = {
     # name: (source, box, output width)
     "drift": ("fa/p3", (0, 150, 1100, 770), 1100),
-    "edge": ("fa/p4", (0, 0, 1100, 770), 800),
-    "facedown": ("fa/p5", (0, 0, 1100, 770), 800),
-    "corner": ("fa/p6", (0, 100, 1100, 870), 800),
+    # 产品细节卡片：边钻款（iPhone 15 那套图，文件在 media/models/）
+    "rhinestone": ("../models/84a90251e4", (0, 0, 1000, 700), 800),
+    "facedown": ("../models/f654efa2a0", (0, 20, 1000, 720), 800),
+    "corner": ("../models/762fdf3685", (0, 80, 1000, 780), 800),
     "moment-fa": ("fa/a6", (0, 0, 1100, 600), 1100),
     "moment-fz": ("fz/a7", (0, 0, 1020, 600), 1020),
     "moment-rg": ("rg/a7", (585, 0, 1464, 600), 879),

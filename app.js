@@ -196,13 +196,12 @@
     function f(img, alt, title, text, cls) {
       return '<article class="feature' + (cls || "") + '">' + img + "<div><h3>" + title + "</h3><p>" + text + "</p></div></article>";
     }
-    var p = find("glitter-pink-aqua") || LIVE[0];
     return '<section class="section reveal">' + head("The details", "Pretty, with a point.", "The sparkle is the fun part. The rest is there for everyday life.") +
       '<div class="features">' +
-      f(pic("corner", "Cushioned corner of the case", 800, 560), "", "Cushioned corners", "A little extra cushion on all four corners for everyday bumps.") +
+      f(pic("rhinestone", "Close-up of the rhinestones around the case edge", 800, 560), "", "Rhinestone edge", "Faceted rhinestones run around the sides and catch the light.") +
       f(pic("facedown", "Case lying face down on its raised edge", 800, 560), "", "Raised edges", "Lay your phone face down and the case edge meets the table first.") +
-      f(pic("edge", "Hand lifting the case to show the raised camera edge", 800, 560), "", "Screen and camera care", "A raised lip around the screen and camera helps guard against everyday scratches.") +
-      f('<img class="contain" src="' + src(p, "p1") + '" alt="Case with screen protector, ring holder and wrist strap" width="1100" height="1100" loading="lazy">', "", "Extras in the box", "Most cases come with a screen protector, a cat-ear ring holder and a wrist strap.") +
+      f(pic("corner", "Case corner touching down on a clay court", 800, 560), "", "Corner protection", "Corners that wrap around your phone for everyday bumps.") +
+      f('<img class="contain" src="media/models/65c5351d16.webp" alt="Rhinestone-edge case with screen protector, ring holder and wrist strap" width="1000" height="1000" loading="lazy">', "", "Extras in the box", "Most cases come with a screen protector, a cat-ear ring holder and a wrist strap.") +
       "</div></section>";
   }
   /* 生活场景：从各颜色的场景图里裁出不带字的照片，用网站自己的字体和标签 */
