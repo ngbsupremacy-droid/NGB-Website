@@ -129,11 +129,6 @@
     return '<img class="swatch" src="' + src(p, "swatch") + '" alt="" width="200" height="200" loading="lazy">';
   }
   function icon(d) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
-  var PERKS = '<div class="perks">' +
-    "<div>" + icon('<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 16.5c.2 1.6.9 2.3 2.5 2.5-1.600.2-2.300.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/>') + "<strong>Glitter that really moves</strong><span>Liquid inside the case lets every flake float and settle.</span></div>" +
-    "<div>" + icon('<path d="M4 9h16v11H4z"/><path d="M2.5 5.5h19V9h-19z"/><path d="M12 5.5V20"/><path d="M12 5.5c-1.2-2.6-4.6-3.2-4.6-1.1 0 1.3 2.6 1.1 4.6 1.1zm0 0c1.2-2.6 4.6-3.2 4.6-1.1 0 1.3-2.6 1.1-4.6 1.1z"/>') + "<strong>Extras in the box</strong><span>Most cases come with a screen protector, ring holder and wrist strap.</span></div>" +
-    "<div>" + icon('<path d="M6 8h12l1 12.5H5z"/><path d="M9 10.5V6.500a3 3 0 0 1 6 0v4"/>') + "<strong>Checkout on Amazon</strong><span>Pick your phone, tap Buy on Amazon and finish your order there.</span></div></div>";
-
   /* 视频：静音自动循环播放；如果访客的设备设置了“减少动态效果”，改为手动点击播放 */
   var CALM = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(navigator.connection && navigator.connection.saveData);
   var WATCH = !!window.IntersectionObserver;   /* 视频滚动到眼前才开始下载和播放，滚走就暂停，省流量 */
@@ -171,18 +166,102 @@
       picker("finder", ALL_MODELS, "", "Choose your model") + "</section>" +
       '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all colors</a></div>' +
       '<div class="grid">' + favorites + "</div></section>" +
-      '<section class="section">' + railHead("Every color has a story") + '<div class="rail">' +
-      PRODUCTS.filter(function (p) { return p.scenes; }).map(function (p) {
-        return '<a class="rail-item" href="#p-' + p.id + '"><img src="' + src(p, "a2") + '" alt="' + esc(p.name) + ' case" width="1464" height="600" loading="lazy"><span>' + esc(p.name) + (p.soon ? " · Coming soon" : " →") + "</span></a>";
-      }).join("") + "</div></section>" +
-      '<section class="section"><div class="section-head"><h2>Shop by color</h2></div><div class="swatches">' +
+      drift() + features() + moments() +
+      '<section class="section reveal"><div class="section-head"><h2>Shop by color</h2><a href="#shop">See all cases</a></div><div class="swatches">' +
       PRODUCTS.map(function (p) { return '<a href="#p-' + p.id + '">' + swatch(p) + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></section>" +
-      PERKS +
-      '<section class="story"><div class="story-video">' + video("glitter-outdoors", "Liquid glitter cases held up outdoors") + "</div>" +
-      '<div class="story-copy"><h2>Sparkle wherever you go</h2><p>Every tilt, tap and turn sets the glitter drifting again. No two moments look the same.</p>' +
+      gifts() + comingSoon() +
+      '<section class="story reveal"><div class="story-video">' + video("glitter-outdoors", "Liquid glitter cases held up outdoors") + "</div>" +
+      '<div class="story-copy"><span class="eyebrow">Out and about</span><h2>Sparkle wherever you go</h2><p>Every tilt, tap and turn sets the glitter drifting again. No two moments look the same.</p>' +
       '<a class="btn" href="#shop">Find your color</a></div></section>' +
-      '<section class="glass cta"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
-      '<a class="btn" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></section></div>';
+      steps() + about() + faq() +
+      '<section class="glass cta reveal"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
+      '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></div></section></div>';
+  }
+
+  /* ---------- 首页的内容板块 ---------- */
+  function pic(name, alt, w, h) { return '<img src="media/home/' + name + '.webp" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" loading="lazy">'; }
+  function head(eyebrow, title, text) {
+    return '<div class="intro"><span class="eyebrow">' + eyebrow + "</span><h2>" + title + "</h2>" + (text ? "<p>" + text + "</p>" : "") + "</div>";
+  }
+  /* 流沙怎么动：一张三连图配三步说明 */
+  function drift() {
+    return '<section class="section reveal">' + head("The liquid glitter", "Shake it. Watch it drift.", "Every case is filled with clear liquid, tiny hearts and fine glitter. Move your phone and the whole scene comes alive.") +
+      '<div class="glass drift">' + pic("drift", "Three Pink & Aqua cases showing the glitter at rest, mid-shake and settling", 1100, 620) +
+      "<ol><li><strong>At rest</strong><span>Tiny hearts gather at the base.</span></li>" +
+      "<li><strong>With a shake</strong><span>Hearts and glitter swirl up through the color.</span></li>" +
+      "<li><strong>A moment later</strong><span>Everything drifts down and slowly settles.</span></li></ol></div></section>";
+  }
+  /* 产品细节：四张卡片 */
+  function features() {
+    function f(img, alt, title, text, cls) {
+      return '<article class="feature' + (cls || "") + '">' + img + "<div><h3>" + title + "</h3><p>" + text + "</p></div></article>";
+    }
+    var p = find("glitter-pink-aqua") || LIVE[0];
+    return '<section class="section reveal">' + head("The details", "Pretty, with a point.", "The sparkle is the fun part. The rest is there for everyday life.") +
+      '<div class="features">' +
+      f(pic("corner", "Cushioned corner of the case", 800, 560), "", "Cushioned corners", "A little extra cushion on all four corners for everyday bumps.") +
+      f(pic("facedown", "Case lying face down on its raised edge", 800, 560), "", "Raised edges", "Lay your phone face down and the case edge meets the table first.") +
+      f(pic("edge", "Hand lifting the case to show the raised camera edge", 800, 560), "", "Screen and camera care", "A raised lip around the screen and camera helps guard against everyday scratches.") +
+      f('<img class="contain" src="' + src(p, "p1") + '" alt="Case with screen protector, ring holder and wrist strap" width="1100" height="1100" loading="lazy">', "", "Extras in the box", "Most cases come with a screen protector, a cat-ear ring holder and a wrist strap.") +
+      "</div></section>";
+  }
+  /* 生活场景：从各颜色的场景图里裁出不带字的照片，用网站自己的字体和标签 */
+  var MOMENTS = [["fa", "Golden hour"], ["fz", "At the flower shop"], ["rg", "One more page"], ["zl", "Coffee and a sketch"], ["ll", "Barefoot at dusk"], ["pp", "By the sea"], ["az", "The last light"]];
+  function moments() {
+    var tiles = MOMENTS.map(function (m) {
+      var p = PRODUCTS.filter(function (q) { return q.photos === m[0]; })[0];
+      if (!p) return "";
+      return '<a class="moment" href="#p-' + p.id + '">' + pic("moment-" + m[0], p.name + " case, " + m[1].toLowerCase(), 1100, 600) +
+        "<span><strong>" + m[1] + "</strong>" + esc(p.name) + " →</span></a>";
+    }).join("");
+    return '<section class="section reveal">' + head("Everyday moments", "Every color has a story.", "From first coffee to last light. Tap a moment to meet its color.") + '<div class="moments">' + tiles + "</div></section>";
+  }
+  /* 礼物专题 */
+  function gifts() {
+    return '<section class="glass gift reveal"><div class="gift-copy"><span class="eyebrow">The gift edit</span><h2>A gift she\'ll use every day.</h2>' +
+      "<p>For her birthday, a sweet surprise, or just because. A little sparkle she'll carry everywhere.</p>" +
+      '<ul class="pills"><li>Birthdays</li><li>Just because</li><li>For her</li></ul>' +
+      '<a class="btn" href="#shop">Find her color</a></div>' +
+      '<div class="gift-photos">' + pic("gift-1", "Girl unwrapping a gift", 302, 600) + pic("gift-2", "Woman holding a small gift box", 307, 600) + pic("gift-3", "Mother and daughter hugging beside a gift", 311, 600) + "</div></section>";
+  }
+  /* 即将上架的新颜色 */
+  function comingSoon() {
+    var list = PRODUCTS.filter(function (p) { return p.soon; });
+    if (!list.length) return "";
+    return '<section class="section split reveal">' + head("New colors", "Coming soon.", plural(list.length, "new color") + " on the way to our Amazon store.") +
+      '<div class="grid three">' + list.map(card).join("") + "</div></section>";
+  }
+  /* 怎么买：三步 */
+  function steps() {
+    return '<section class="section reveal">' + head("How it works", "Yours in three steps.") + '<ol class="steps">' +
+      "<li><strong>Pick your color</strong><span>" + LIVE.length + " colors to choose from, each with its own glitter mix.</span></li>" +
+      "<li><strong>Choose your phone</strong><span>Cases for " + ALL_MODELS.length + " iPhone, Samsung Galaxy and Google Pixel models.</span></li>" +
+      "<li><strong>Buy on Amazon</strong><span>Tap Buy on Amazon and finish your order there. Amazon handles payment and delivery.</span></li></ol></section>";
+  }
+  /* 品牌故事 */
+  function about() {
+    var soonCount = PRODUCTS.length - LIVE.length;
+    return '<section class="glass about reveal" id="story"><div class="about-copy"><span class="eyebrow">Our story</span><h2>A little joy, every time you pick up your phone.</h2>' +
+      "<p>At " + esc(SHOP.name) + " we make one thing: liquid glitter phone cases. Your phone is the thing you reach for most in a day, so we think it should make you smile.</p>" +
+      "<p>That's why every case holds its own little world of hearts and glitter that never settles the same way twice, wrapped in cushioned corners and raised edges so it's ready for real life.</p></div>" +
+      '<dl class="stats"><div><dt>' + LIVE.length + "</dt><dd>colors to choose from</dd></div>" +
+      "<div><dt>" + ALL_MODELS.length + "</dt><dd>phone models covered</dd></div>" +
+      (soonCount ? "<div><dt>" + soonCount + "</dt><dd>new colors on the way</dd></div>" : "") +
+      "<div><dt>3</dt><dd>extras in most boxes</dd></div></dl></section>";
+  }
+  /* 常见问题：只写确定的事实 */
+  var FAQ = [
+    ["How do I order?", 'Pick a color, choose your phone model and tap Buy on Amazon. You finish your order on our Amazon listing, so payment, delivery and returns are all handled by Amazon.'],
+    ["Which phones do you make cases for?", "iPhone, Samsung Galaxy and Google Pixel, including many older models. Use the phone finder at the top of this page to see every color available for yours."],
+    ["Does the glitter really move?", "Yes. Each case is filled with clear liquid, so the hearts and glitter float, swirl and slowly settle every time you move your phone."],
+    ["What comes in the box?", "Most cases come with a screen protector, a cat-ear ring holder and a wrist strap. The Amazon listing for your phone model shows exactly what is included."],
+    ["How does the case protect my phone?", "The corners are cushioned for everyday bumps, and the edges are raised around the screen and camera, so they sit off the table when your phone is lying down."],
+    ["Will the photos match my phone?", "Some photos show a different phone model than yours. The case you receive is made for the model you choose, with the right camera cutout and buttons."],
+    ["When will the new colors be available?", "Cherry Red, Sierra Blue and Yellow & Aqua are on their way to our Amazon store. They will show a Buy on Amazon button here as soon as they are listed."],
+  ];
+  function faq() {
+    return '<section class="section split reveal" id="faq">' + head("Good to know", "Questions, answered.") + '<div class="faq">' +
+      FAQ.map(function (q) { return "<details><summary>" + q[0] + "</summary><p>" + q[1] + "</p></details>"; }).join("") + "</div></section>";
   }
 
   function shop() {
@@ -292,6 +371,18 @@
     frame();
   }
 
+  /* 板块滚动到眼前时轻轻浮现；设置了“减少动态效果”的设备直接显示 */
+  var jump = null;
+  function goTo() { if (jump) jump.scrollIntoView(); else window.scrollTo(0, 0); }
+  function startReveal() {
+    var list = document.querySelectorAll(".reveal");
+    if (CALM || !WATCH) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    [].forEach.call(list, function (el) { el.classList.add("pre"); io.observe(el); });
+  }
+
   /* ---------- 路由：根据网址里 # 后面的名字决定显示哪个页面 ---------- */
   function render() {
     var r = (location.hash || "#home").slice(1) || "home", html, nav = "home";
@@ -299,7 +390,9 @@
     else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; document.title = find(r.slice(2)).name + " liquid glitter phone case | " + SHOP.name; }
     else { html = home(); document.title = SHOP.name + " | Liquid glitter phone cases"; }
     app.innerHTML = html;
-    startGlitter(); startVideos();
+    startGlitter(); startVideos(); startReveal();
+    /* #story 和 #faq：打开首页并滚动到对应板块 */
+    jump = (r === "story" || r === "faq") ? document.getElementById(r) : null;
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === nav) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -339,7 +432,7 @@
     if (t.id === "phone" || t.id === "model") { var y = window.scrollY; view.model = t.value; if (t.value) view.brand = brandOf(ALL_MODELS, t.value); render(); window.scrollTo(0, y); }
     else if (t.id === "finder" && t.value) { view.model = t.value; view.brand = brandOf(ALL_MODELS, t.value); view.line = "all"; location.hash = "#shop"; }
   });
-  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", function () { render(); goTo(); });
 
   /* ---------- 启动 ---------- */
   document.getElementById("logo").textContent = SHOP.name;
@@ -349,5 +442,5 @@
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
   document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices are from our Amazon listings as of " + SHOP.pricesAsOf + " and may have changed.";
-  render();
+  render(); goTo();
 })();
