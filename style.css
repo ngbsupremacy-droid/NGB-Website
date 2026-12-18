@@ -136,6 +136,12 @@ button { font: inherit; color: inherit; }
 .swatches a:hover .swatch { transform: scale(1.08); }
 
 /* ---------- 首页的内容板块 ---------- */
+[id="fit"], [id="gifts"], [id="instagram"], [id="story"], [id="faq"] { scroll-margin-top: 96px; }
+.insta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.insta a { border-radius: 28px; overflow: hidden; box-shadow: 0 14px 30px rgba(90, 60, 160, .16); }
+.insta img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .6s ease; }
+.insta a:hover img { transform: scale(1.04); }
+@media (max-width: 640px) { .insta { grid-template-columns: repeat(2, 1fr); gap: 12px; } .insta a { border-radius: 22px; } }
 .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 40em; }
 .intro h2, .gift h2, .about h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
 .intro p { font-size: 1.08rem; color: var(--muted); }
@@ -265,6 +271,10 @@ button { font: inherit; color: inherit; }
 .footer-nav a { text-decoration: none; font-weight: 400; padding-block: 6px; }
 .footer-nav a:hover { text-decoration: underline; }
 .footer-row p:empty { display: none; }
+.social { display: flex; gap: 10px; }
+.social:empty { display: none; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--glass-strong); border: 1px solid var(--glass-edge); transition: transform .2s; }
+.social a:hover { transform: translateY(-2px); color: var(--pop); }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
