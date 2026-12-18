@@ -164,7 +164,7 @@
       '<span class="hint">Move your cursor across the glitter to stir it.</span></div>' +
       '<div class="hero-video">' + video("glitter-studio", "NGB Supremacy liquid glitter cases in pink, aqua and purple") + "</div></div></section>" +
       '<div class="wrap">' +
-      '<section class="glass finder"><div><h2>Find cases for your phone</h2><p class="muted">' + LIVE.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
+      '<section class="glass finder" id="fit"><div><h2>Find cases for your phone</h2><p class="muted">' + LIVE.length + " colors across " + ALL_MODELS.length + " phone models.</p></div>" +
       picker("finder", ALL_MODELS, "", "Choose your model") + "</section>" +
       '<section class="section"><div class="section-head"><h2>Our favorites</h2><a href="#shop">See all colors</a></div>' +
       '<div class="grid">' + favorites + "</div></section>" +
@@ -175,7 +175,7 @@
       '<section class="story reveal"><div class="story-video">' + video("glitter-outdoors", "Liquid glitter cases held up outdoors") + "</div>" +
       '<div class="story-copy"><span class="eyebrow">Out and about</span><h2>Sparkle wherever you go</h2><p>Every tilt, tap and turn sets the glitter drifting again. No two moments look the same.</p>' +
       '<a class="btn" href="#shop">Find your color</a></div></section>' +
-      steps() + about() + faq() +
+      steps() + about() + instagram() + faq() +
       '<section class="glass cta reveal"><h2>Ready to sparkle?</h2><p>Every case ships from our Amazon store.</p>' +
       '<div class="hero-actions"><a class="btn" href="#shop">Shop all cases</a><a class="btn ghost" href="' + esc(SHOP.amazonStore) + '" target="_blank" rel="noopener">Visit our Amazon store ↗</a></div></section></div>';
   }
@@ -217,9 +217,30 @@
     }).join("");
     return '<section class="section reveal">' + head("Everyday moments", "Every color has a story.", "From first coffee to last light. Tap a moment to meet its color.") + '<div class="moments">' + tiles + "</div></section>";
   }
+  /* 社交媒体：图标和首页的 Instagram 板块 */
+  var SOCIAL_ICONS = {
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+    facebook: '<circle cx="12" cy="12" r="9.5"/><path d="M13 21.4v-8.2h2.6l.4-3H13V8.6c0-.9.4-1.5 1.6-1.5H16V4.5c-.5-.1-1.3-.2-2.1-.2-2.2 0-3.7 1.3-3.7 3.8v2.1H8v3h2.2v8.2"/>'
+  };
+  function socialLinks() {
+    return [["instagram", "Instagram"], ["facebook", "Facebook"]].filter(function (s) { return SHOP[s[0]]; }).map(function (s) {
+      return '<a href="' + esc(SHOP[s[0]]) + '" target="_blank" rel="noopener" aria-label="' + esc(SHOP.name) + " on " + s[1] + '">' + icon(SOCIAL_ICONS[s[0]]) + "</a>";
+    }).join("");
+  }
+  /* 首页的 Instagram 板块：图片是 media/social/ 里的 post-1 到 post-4（发了新帖后替换这几张图即可） */
+  var POSTS = ["Pink and aqua case held up on a tennis court", "Three pink and aqua liquid glitter cases", "Glitter hearts drifting inside the case", "Rhinestone edge close-up"];
+  function instagram() {
+    if (!SHOP.instagram) return "";
+    return '<section class="section reveal" id="instagram"><div class="section-head"><div class="intro"><span class="eyebrow">On Instagram</span><h2>Follow the sparkle.</h2>' +
+      "<p>New colors, close-ups and behind the scenes. Come say hi at " + esc(SHOP.instagramHandle) + ".</p></div>" +
+      '<a class="btn" href="' + esc(SHOP.instagram) + '" target="_blank" rel="noopener">Follow ' + esc(SHOP.instagramHandle) + " ↗</a></div>" +
+      '<div class="insta">' + POSTS.map(function (alt, i) {
+        return '<a href="' + esc(SHOP.instagram) + '" target="_blank" rel="noopener"><img src="media/social/post-' + (i + 1) + '.webp" alt="' + esc(alt) + '" width="640" height="640" loading="lazy"></a>';
+      }).join("") + "</div></section>";
+  }
   /* 礼物专题 */
   function gifts() {
-    return '<section class="glass gift reveal"><div class="gift-copy"><span class="eyebrow">The gift edit</span><h2>A gift she\'ll use every day.</h2>' +
+    return '<section class="glass gift reveal" id="gifts"><div class="gift-copy"><span class="eyebrow">The gift edit</span><h2>A gift she\'ll use every day.</h2>' +
       "<p>For her birthday, a sweet surprise, or just because. A little sparkle she'll carry everywhere.</p>" +
       '<ul class="pills"><li>Birthdays</li><li>Just because</li><li>For her</li></ul>' +
       '<a class="btn" href="#shop">Find her color</a></div>' +
@@ -384,6 +405,18 @@
     [].forEach.call(list, function (el) { el.classList.add("pre"); io.observe(el); });
   }
 
+  /* ---------- Meta Pixel：只有在 products.js 里填了 metaPixelId 才会加载 ---------- */
+  function track(name, data, custom) { if (window.fbq) window.fbq(custom ? "trackCustom" : "track", name, data); }
+  if (/^\d+$/.test(SHOP.metaPixelId || "")) {
+    (function (f, b, e, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, "script");
+    window.fbq("init", SHOP.metaPixelId);
+  }
+
   /* ---------- 路由：根据网址里 # 后面的名字决定显示哪个页面 ---------- */
   function render() {
     var r = (location.hash || "#home").slice(1) || "home", html, nav = "home";
@@ -391,9 +424,11 @@
     else if (r.indexOf("p-") === 0 && find(r.slice(2))) { html = detail(find(r.slice(2))); nav = "shop"; document.title = find(r.slice(2)).name + " liquid glitter phone case | " + SHOP.name; }
     else { html = home(); document.title = SHOP.name + " | Liquid glitter phone cases"; }
     app.innerHTML = html;
+    track("PageView");
+    if (r.indexOf("p-") === 0 && find(r.slice(2))) track("ViewContent", { content_name: find(r.slice(2)).name, content_type: "product" });
     startGlitter(); startVideos(); startReveal();
-    /* #story 和 #faq：打开首页并滚动到对应板块 */
-    jump = (r === "story" || r === "faq") ? document.getElementById(r) : null;
+    /* #story、#faq、#fit、#gifts、#instagram：打开首页并滚动到对应板块 */
+    jump = ["story", "faq", "fit", "gifts", "instagram"].indexOf(r) >= 0 ? document.getElementById(r) : null;
     [].forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === nav) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -402,6 +437,9 @@
 
   /* ---------- 点击与选择 ---------- */
   document.addEventListener("click", function (e) {
+    /* 记录点去亚马逊的次数（只有装了 Meta Pixel 才会发送） */
+    var out = e.target.closest('a[href*="amazon.com"]');
+    if (out) track("AmazonClick", { url: out.href.split("?")[0] }, true);
     var t = e.target.closest("button");
     if (t && t.hasAttribute("data-line")) { view.line = t.getAttribute("data-line"); render(); }
     else if (t && t.hasAttribute("data-brand")) {   /* 换品牌：详情页直接换成该品牌最新的机型，其他页面清空已选机型 */
@@ -442,6 +480,8 @@
   document.getElementById("footer-brand").textContent = SHOP.name;
   document.getElementById("footer-name").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
   document.getElementById("footer-contact").textContent = SHOP.contact;
-  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices may vary. The Amazon listing always shows the current price.";
+  document.getElementById("footer-social").innerHTML = socialLinks();
+  document.getElementById("footer-note").textContent = "All orders are placed, paid for and delivered through Amazon. Prices may vary. The Amazon listing always shows the current price." +
+    (window.fbq ? " This site uses the Meta Pixel to measure visits from Facebook and Instagram." : "");
   render(); goTo();
 })();

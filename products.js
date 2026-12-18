@@ -10,6 +10,10 @@ window.SHOP = {
   intro: "Quicksand cases filled with floating glitter that drifts every time you move. Made for iPhone, Samsung Galaxy and Google Pixel.",
   amazonStore: "https://www.amazon.com/s?me=A1FZ2KABVFZX1L&marketplaceID=ATVPDKIKX0DER", // 你的亚马逊店铺链接
   contact: "",                                  // 页脚联系方式，例如 "hello@example.com"，留空则不显示
+  instagram: "https://www.instagram.com/supremacyngb/",                    // Instagram 主页链接，留空则不显示
+  instagramHandle: "@supremacyngb",                                        // Instagram 账号名
+  facebook: "https://www.facebook.com/profile.php?id=61563830025278",      // Facebook 主页链接，留空则不显示
+  metaPixelId: "",                              // Meta Pixel 编号（一串数字）。留空表示不安装，网站不做任何追踪
 };
 
 /*

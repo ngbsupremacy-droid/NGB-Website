@@ -33,3 +33,10 @@
 - 每个颜色有 7 张商品图和 9 张场景横幅。
 - 樱桃红 jh、远峰蓝 lan、黄青 lh 是即将上架的新颜色，网站上显示 Coming soon，没有购买按钮。上架后重新导入商品报告，并在 `products.js` 里删掉它们的 `soon: true`。
 - 绿橙色已淘汰，不在网站上显示（导入工具里的 EXCLUDE_COLORS 会自动跳过它）。
+
+## 社交媒体（Facebook 和 Instagram）
+
+- 页脚的 Instagram、Facebook 图标和首页的「On Instagram」板块：链接写在 `products.js` 最上面的 `instagram`、`facebook` 里，留空就不显示。
+- 「On Instagram」板块的四张图是 `media/social/post-1.webp` 到 `post-4.webp`（正方形 640x640）。发了新帖想换图，替换这几个文件即可。
+- 给帖子用的专属链接：`ngbsupremacy.com/fit/`（打开后直接到选机型的位置）和 `ngbsupremacy.com/gifts/`（到礼物板块）。它们在 Facebook 上分享时有各自的预览图（`media/share-fit.jpg`、`media/share-gifts.jpg`，用 `node tools/share_images.js` 重新生成）。首页的预览图是 `media/share.jpg`。
+- Meta Pixel：在 `products.js` 的 `metaPixelId` 里填上 Pixel 编号才会启用，留空时网站不加载任何追踪代码。启用后会记录页面浏览、查看商品和点击去亚马逊的次数，页脚会自动加一句说明。
