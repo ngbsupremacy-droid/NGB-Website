@@ -482,6 +482,106 @@ window.LISTINGS = {
    "price": 9.98
   }
  ],
+ "glitter|Aqua/Yellow": [
+  {
+   "asin": "B0HRX76689",
+   "brand": "Apple",
+   "model": "iPhone 17e / iPhone 16e",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWP3DTB",
+   "brand": "Samsung",
+   "model": "Galaxy A17 5G/A26 5G",
+   "price": 12.98
+  }
+ ],
+ "glitter|Cherry Red": [
+  {
+   "asin": "B0HRXHZS6X",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXCNDSZ",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro Max",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX8KPLZ",
+   "brand": "Apple",
+   "model": "iPhone 17",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX7VZJS",
+   "brand": "Apple",
+   "model": "iPhone 17e / iPhone 16e",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX8N9JK",
+   "brand": "Apple",
+   "model": "iPhone 16",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX5T7RW",
+   "brand": "Apple",
+   "model": "iPhone 15",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX3SBSJ",
+   "brand": "Apple",
+   "model": "iPhone 14 / iPhone 13",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX1F5C4",
+   "brand": "Apple",
+   "model": "iPhone 12 / iPhone 12 Pro",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXN989M",
+   "brand": "Apple",
+   "model": "iPhone 12 Mini",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXB5HSM",
+   "brand": "Apple",
+   "model": "iPhone 11",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX82G4D",
+   "brand": "Apple",
+   "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXS4769",
+   "brand": "Apple",
+   "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX7N89Q",
+   "brand": "Apple",
+   "model": "iPhone XR",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWRPS67",
+   "brand": "Samsung",
+   "model": "Galaxy A17 5G/A26 5G",
+   "price": 12.98
+  }
+ ],
  "glitter|Crystal Gem": [
   {
    "asin": "B0HF6PBTL6",

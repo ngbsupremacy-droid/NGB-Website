@@ -2,6 +2,10 @@
 """Turn an Amazon "All Listings Report" (.txt) into listings.js for the website.
 
 Usage:  python3 tools/import_listings.py path/to/AllListingsReport.txt
+        python3 tools/import_listings.py path/to/AllListingsReport.txt "Cherry Red" "Aqua/Yellow"
+
+With color names after the report, only those colors are taken from the report
+and every other color in listings.js is left exactly as it is.
 
 Only Active listings are used. Each one is sorted into a product line
 (Liquid Glitter or MagSafe), a color and a phone model, read from its title.
@@ -10,8 +14,8 @@ The report itself is not stored in this repository.
 import csv, json, re, sys
 from pathlib import Path
 
-COLORS = ["Purple Butterfly", "Sakura Pink", "Crystal Gem", "Rose Gold", "Green/Orange",
-          "Pink/Purple", "Pink/Aqua", "Aqua/Purple", "Purple/Blue", "Diamond", "Purple", "Clear"]
+COLORS = ["Purple Butterfly", "Sakura Pink", "Crystal Gem", "Rose Gold", "Green/Orange", "Cherry Red", "Sierra Blue",
+          "Aqua/Yellow", "Pink/Purple", "Pink/Aqua", "Aqua/Purple", "Purple/Blue", "Diamond", "Purple", "Clear"]
 BRANDS = [("iPhone", "Apple"), ("iPod", "Apple"), ("iPad", "Apple"), ("Galaxy", "Samsung"), ("Samsung", "Samsung"),
           ("Pixel", "Google Pixel"), ("Motorola", "Motorola"), ("Moto", "Motorola")]
 
@@ -44,7 +48,7 @@ def parse(title):
     return line, color, brand, dev
 
 
-def main(path):
+def main(path, only=()):
     text = Path(path).read_text(encoding="utf-8-sig")
     rows = list(csv.reader(text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE))
     head, best, skipped = rows[0], {}, []
@@ -66,11 +70,23 @@ def main(path):
     for (line, color, brand, dev), (_, x) in best.items():
         groups.setdefault(line + "|" + color, []).append(
             {"brand": brand, "model": dev, "price": float(x["price"]), "asin": x["asin1"]})
-    order = ["iPhone", "Samsung", "Google Pixel", "Motorola", "Other"]
+    order = ["Apple", "Samsung", "Google Pixel", "Motorola", "Other"]
     for v in groups.values():
         # Newest phones first within each brand.
         v.sort(key=lambda i: (order.index(i["brand"]), -max([int(n) for n in re.findall(r"\d+", i["model"])[:1]] or [0]), i["model"]))
     out = Path(__file__).resolve().parent.parent / "listings.js"
+    if only:
+        unknown = [c for c in only if c not in COLORS]
+        if unknown:
+            sys.exit("unknown color: " + ", ".join(unknown))
+        old = out.read_text(encoding="utf-8")
+        kept = json.loads(old[old.index("{"):old.rindex("}") + 1])
+        for key in set(kept) | set(groups):
+            if key.split("|")[1] in only:
+                kept.pop(key, None)
+                if key in groups:
+                    kept[key] = groups[key]
+        groups = kept
     out.write_text("/* 这个文件由 tools/import_listings.py 根据亚马逊商品报告自动生成，请不要手动修改。 */\n"
                    "window.LISTINGS = " + json.dumps(groups, ensure_ascii=False, indent=1, sort_keys=True) + ";\n", encoding="utf-8")
     print("listings:", sum(len(v) for v in groups.values()), "groups:", {k: len(v) for k, v in sorted(groups.items())})
@@ -78,4 +94,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

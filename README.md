@@ -24,6 +24,8 @@
 - 店名、首页文字、每个颜色的名称和介绍：改 `products.js`，文件里有中文说明。
 - 商品上新、下架或改价后：从亚马逊卖家后台重新导出「所有商品报告」，然后运行
   `python3 tools/import_listings.py 报告文件.txt`，`listings.js` 会自动更新。只会收录状态为 Active 的商品。
+  如果只想更新某几个颜色、其他颜色保持不动，在后面写上亚马逊的颜色名，例如
+  `python3 tools/import_listings.py 报告文件.txt "Cherry Red" "Aqua/Yellow"`。
 
 ## 图片
 
@@ -31,7 +33,7 @@
 - 来源是桌面「NGB图片素材」里的 iPhone 17e/16e 主图附图、A+ 电脑版定稿和色块图，已缩小成适合网页的大小。
 - 选了机型以后，如果素材里有这个机型自己的图，就显示它自己的图（放在 `media/models/`，对应关系记在 `photos.js`）；没有的机型显示 iPhone 17e/16e 的通用图，并在图片下方注明。
 - 每个颜色有 7 张商品图和 9 张场景横幅。
-- 樱桃红 jh、远峰蓝 lan、黄青 lh 是即将上架的新颜色，网站上显示 Coming soon，没有购买按钮。上架后重新导入商品报告，并在 `products.js` 里删掉它们的 `soon: true`。
+- 樱桃红 jh（Cherry Red）和青黄 lh（亚马逊上叫 Aqua/Yellow）已经上架，可以购买。远峰蓝 lan（Sierra Blue）还没有在售的商品，网站上显示 Coming soon，没有购买按钮；它在 `products.js` 里带着 `soon: true`，等新的商品报告里有了它的在售商品，重新导入后会自动变成可购买。
 - 绿橙色已淘汰，不在网站上显示（导入工具里的 EXCLUDE_COLORS 会自动跳过它）。
 
 ## 社交媒体（Facebook 和 Instagram）
