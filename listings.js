@@ -17,7 +17,7 @@ window.LISTINGS = {
    "asin": "B0FHJDBM36",
    "brand": "Apple",
    "model": "iPhone 17",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJG2DK3",
@@ -107,18 +107,12 @@ window.LISTINGS = {
    "asin": "B0CTP1G19D",
    "brand": "Apple",
    "model": "iPhone 14 Pro Max",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0CMFZQLW5",
    "brand": "Apple",
    "model": "iPhone 13 Mini",
-   "price": 12.98
-  },
-  {
-   "asin": "B0FBJ2YQLF",
-   "brand": "Apple",
-   "model": "iPhone 13 Pro",
    "price": 12.98
   },
   {
@@ -164,16 +158,16 @@ window.LISTINGS = {
    "price": 9.98
   },
   {
-   "asin": "B0FHJ9H2PB",
-   "brand": "Apple",
-   "model": "iPhone Xs / iPhone X (10)",
-   "price": 9.98
-  },
-  {
    "asin": "B0973L86LB",
    "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
    "price": 12.98
+  },
+  {
+   "asin": "B0935LPDH8",
+   "brand": "Apple",
+   "model": "iPod Touch (7th/6th Gen)",
+   "price": 9.98
   },
   {
    "asin": "B09J1TV5PR",
@@ -191,7 +185,7 @@ window.LISTINGS = {
    "asin": "B0FHJD7DRW",
    "brand": "Apple",
    "model": "iPhone Air",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B09C16VJWT",
@@ -251,7 +245,7 @@ window.LISTINGS = {
    "asin": "B0HDQX1GZD",
    "brand": "Samsung",
    "model": "Galaxy S25 Edge",
-   "price": 9.98
+   "price": 6.98
   },
   {
    "asin": "B0FWGMFVLS",
@@ -362,6 +356,12 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
+   "asin": "B0FLWVMDZ5",
+   "brand": "Samsung",
+   "model": "Galaxy Note 20 Ultra",
+   "price": 12.98
+  },
+  {
    "asin": "B0FLWWYY8C",
    "brand": "Samsung",
    "model": "Galaxy S20",
@@ -392,12 +392,6 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B0FLWVP9KK",
-   "brand": "Samsung",
-   "model": "Galaxy Note 10+ Plus",
-   "price": 12.98
-  },
-  {
    "asin": "B0B9HR32Z6",
    "brand": "Samsung",
    "model": "Galaxy S10",
@@ -413,6 +407,12 @@ window.LISTINGS = {
    "asin": "B0FBBQRDT4",
    "brand": "Samsung",
    "model": "Galaxy S10e",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HV9S4BYG",
+   "brand": "Samsung",
+   "model": "Galaxy Note 9",
    "price": 12.98
   },
   {
@@ -476,10 +476,10 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B0935LPDH8",
-   "brand": "Apple",
-   "model": "iPod Touch (7th/6th Gen)",
-   "price": 9.98
+   "asin": "B0HDR8C2S3",
+   "brand": "Google Pixel",
+   "model": "Pixel 7a",
+   "price": 12.98
   }
  ],
  "glitter|Aqua/Yellow": [
@@ -584,6 +584,12 @@ window.LISTINGS = {
  ],
  "glitter|Crystal Gem": [
   {
+   "asin": "B0HF6N9TFP",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "price": 12.98
+  },
+  {
    "asin": "B0HF6PBTL6",
    "brand": "Apple",
    "model": "iPhone 18 Pro Max",
@@ -593,7 +599,7 @@ window.LISTINGS = {
    "asin": "B0FHJDNM5B",
    "brand": "Apple",
    "model": "iPhone 17",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJFKHNK",
@@ -650,12 +656,6 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B0C5KQSDC6",
-   "brand": "Apple",
-   "model": "iPhone 14 / iPhone 13",
-   "price": 14.98
-  },
-  {
    "asin": "B0FBJ2ZRKD",
    "brand": "Apple",
    "model": "iPhone 14 Plus",
@@ -680,6 +680,12 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
+   "asin": "B0FBHHNT77",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro",
+   "price": 12.98
+  },
+  {
    "asin": "B0CHH7FY9C",
    "brand": "Apple",
    "model": "iPhone 13 Pro Max",
@@ -695,7 +701,7 @@ window.LISTINGS = {
    "asin": "B0FFJF21R8",
    "brand": "Apple",
    "model": "iPhone 12 Mini",
-   "price": 14.98
+   "price": 12.98
   },
   {
    "asin": "B0FFPT31XH",
@@ -707,13 +713,13 @@ window.LISTINGS = {
    "asin": "B0FFK5L3C2",
    "brand": "Apple",
    "model": "iPhone 11",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B0FBLH9FKX",
    "brand": "Apple",
    "model": "iPhone 11 Pro",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0FFJD17DX",
@@ -734,6 +740,12 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
+   "asin": "B094XDG3W4",
+   "brand": "Apple",
+   "model": "iPod Touch (7th/6th Gen)",
+   "price": 12.98
+  },
+  {
    "asin": "B0FFLK5N88",
    "brand": "Apple",
    "model": "iPhone 5/5S/SE 1st Gen 2016",
@@ -749,7 +761,7 @@ window.LISTINGS = {
    "asin": "B0FHJC3157",
    "brand": "Apple",
    "model": "iPhone Air",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJC44BL",
@@ -785,13 +797,13 @@ window.LISTINGS = {
    "asin": "B0HGSWQ26R",
    "brand": "Samsung",
    "model": "Galaxy S26 FE/S25 FE",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0HDQWZV6Y",
    "brand": "Samsung",
    "model": "Galaxy S25 Edge",
-   "price": 9.98
+   "price": 7.98
   },
   {
    "asin": "B0FBCG1MFH",
@@ -924,12 +936,6 @@ window.LISTINGS = {
    "brand": "Google Pixel",
    "model": "Pixel 8a",
    "price": 12.98
-  },
-  {
-   "asin": "B094XDG3W4",
-   "brand": "Apple",
-   "model": "iPod Touch (7th/6th Gen)",
-   "price": 12.98
   }
  ],
  "glitter|Pink/Aqua": [
@@ -994,12 +1000,6 @@ window.LISTINGS = {
    "price": 9.98
   },
   {
-   "asin": "B0CGVWTJKN",
-   "brand": "Apple",
-   "model": "iPhone 15",
-   "price": 9.98
-  },
-  {
    "asin": "B0DDRD2NZ2",
    "brand": "Apple",
    "model": "iPhone 15 Plus",
@@ -1015,12 +1015,6 @@ window.LISTINGS = {
    "asin": "B0DXQYHD7K",
    "brand": "Apple",
    "model": "iPhone 15 Pro Max",
-   "price": 9.98
-  },
-  {
-   "asin": "B0C8W8Y9XR",
-   "brand": "Apple",
-   "model": "iPhone 14 / iPhone 13",
    "price": 9.98
   },
   {
@@ -1060,12 +1054,6 @@ window.LISTINGS = {
    "price": 9.98
   },
   {
-   "asin": "B09K3G7MHJ",
-   "brand": "Apple",
-   "model": "iPhone 12 / iPhone 12 Pro",
-   "price": 9.98
-  },
-  {
    "asin": "B098SR7L95",
    "brand": "Apple",
    "model": "iPhone 12 Mini",
@@ -1075,12 +1063,6 @@ window.LISTINGS = {
    "asin": "B09C15YCM7",
    "brand": "Apple",
    "model": "iPhone 12 Pro Max",
-   "price": 12.98
-  },
-  {
-   "asin": "B09D3987FT",
-   "brand": "Apple",
-   "model": "iPhone 11",
    "price": 9.98
   },
   {
@@ -1108,15 +1090,15 @@ window.LISTINGS = {
    "price": 9.98
   },
   {
-   "asin": "B09J1TL4XC",
+   "asin": "B093684ZGX",
    "brand": "Apple",
-   "model": "iPhone 5/5S/SE 1st Gen 2016",
+   "model": "iPod Touch (7th/6th Gen)",
    "price": 9.98
   },
   {
-   "asin": "B0973JB1ZF",
+   "asin": "B09J1TL4XC",
    "brand": "Apple",
-   "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
+   "model": "iPhone 5/5S/SE 1st Gen 2016",
    "price": 9.98
   },
   {
@@ -1183,13 +1165,13 @@ window.LISTINGS = {
    "asin": "B0GHTRD1X2",
    "brand": "Samsung",
    "model": "Galaxy S26+ Plus",
-   "price": 12.98
+   "price": 9.98
   },
   {
    "asin": "B0HDR7VRJD",
    "brand": "Samsung",
    "model": "Galaxy S25 Edge",
-   "price": 9.98
+   "price": 7.98
   },
   {
    "asin": "B0F8GWG1HG",
@@ -1213,7 +1195,7 @@ window.LISTINGS = {
    "asin": "B0HDQZL8C8",
    "brand": "Samsung",
    "model": "Galaxy S24 FE",
-   "price": 12.98
+   "price": 9.98
   },
   {
    "asin": "B0CWSDWPZG",
@@ -1273,12 +1255,6 @@ window.LISTINGS = {
    "asin": "B09SFK91N9",
    "brand": "Samsung",
    "model": "Galaxy S21 FE 5G",
-   "price": 9.98
-  },
-  {
-   "asin": "B09CG44YWN",
-   "brand": "Samsung",
-   "model": "Galaxy S21 Ultra",
    "price": 9.98
   },
   {
@@ -1351,6 +1327,12 @@ window.LISTINGS = {
    "asin": "B0FBBWDK8D",
    "brand": "Samsung",
    "model": "Galaxy S10e",
+   "price": 9.98
+  },
+  {
+   "asin": "B0HV9WDKQN",
+   "brand": "Samsung",
+   "model": "Galaxy Note 9",
    "price": 12.98
   },
   {
@@ -1381,13 +1363,13 @@ window.LISTINGS = {
    "asin": "B0HQFHWHTK",
    "brand": "Google Pixel",
    "model": "Pixel 11 Pro XL",
-   "price": 12.98
+   "price": 9.98
   },
   {
    "asin": "B0HQFLKYVX",
    "brand": "Google Pixel",
    "model": "Pixel 11/11 Pro",
-   "price": 12.98
+   "price": 9.98
   },
   {
    "asin": "B0HDR4YPJL",
@@ -1418,12 +1400,6 @@ window.LISTINGS = {
    "brand": "Google Pixel",
    "model": "Pixel 9a",
    "price": 12.98
-  },
-  {
-   "asin": "B093684ZGX",
-   "brand": "Apple",
-   "model": "iPod Touch (7th/6th Gen)",
-   "price": 9.98
   }
  ],
  "glitter|Pink/Purple": [
@@ -1443,7 +1419,7 @@ window.LISTINGS = {
    "asin": "B0FHJDBGCC",
    "brand": "Apple",
    "model": "iPhone 17",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJDWL27",
@@ -1516,6 +1492,18 @@ window.LISTINGS = {
    "brand": "Apple",
    "model": "iPhone 14 / iPhone 13",
    "price": 12.98
+  },
+  {
+   "asin": "B0FBJ2YRYB",
+   "brand": "Apple",
+   "model": "iPhone 14 Plus",
+   "price": 12.98
+  },
+  {
+   "asin": "B0FBHSDLMP",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro",
+   "price": 13.98
   },
   {
    "asin": "B0FBHGH4QG",
@@ -1599,7 +1587,7 @@ window.LISTINGS = {
    "asin": "B0FHJCD6J7",
    "brand": "Apple",
    "model": "iPhone Air",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJCTTSQ",
@@ -1641,7 +1629,7 @@ window.LISTINGS = {
    "asin": "B0HGTKLXLR",
    "brand": "Samsung",
    "model": "Galaxy S26 FE/S25 FE",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0GHTDCYV8",
@@ -1659,7 +1647,7 @@ window.LISTINGS = {
    "asin": "B0HDRC19KF",
    "brand": "Samsung",
    "model": "Galaxy S25 Edge",
-   "price": 9.98
+   "price": 7.98
   },
   {
    "asin": "B0FWGXGB61",
@@ -1695,7 +1683,7 @@ window.LISTINGS = {
    "asin": "B0FKCSF68M",
    "brand": "Samsung",
    "model": "Galaxy S24 Ultra",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0FKD3D99K",
@@ -1752,18 +1740,6 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B0FB7L2G7L",
-   "brand": "Samsung",
-   "model": "Galaxy S21 Ultra",
-   "price": 12.98
-  },
-  {
-   "asin": "B0FB6Y5M2D",
-   "brand": "Samsung",
-   "model": "Galaxy S21+ Plus",
-   "price": 12.98
-  },
-  {
    "asin": "B0F9CBVS72",
    "brand": "Samsung",
    "model": "Galaxy Note 20",
@@ -1806,27 +1782,21 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B0B9HVD895",
-   "brand": "Samsung",
-   "model": "Galaxy Note 10+ Plus",
-   "price": 12.98
-  },
-  {
    "asin": "B0FKJ86CLR",
    "brand": "Samsung",
    "model": "Galaxy S10",
    "price": 12.98
   },
   {
-   "asin": "B0FBD86TYC",
-   "brand": "Samsung",
-   "model": "Galaxy S10+ Plus",
-   "price": 12.98
-  },
-  {
    "asin": "B0FBC473CH",
    "brand": "Samsung",
    "model": "Galaxy S10e",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HV9RCB5V",
+   "brand": "Samsung",
+   "model": "Galaxy Note 9",
    "price": 12.98
   },
   {
@@ -1910,9 +1880,93 @@ window.LISTINGS = {
  ],
  "glitter|Purple": [
   {
+   "asin": "B0HRX7GHLY",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWXG9S4",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro Max",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWXNYF6",
+   "brand": "Apple",
+   "model": "iPhone 17",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWT9XT9",
+   "brand": "Apple",
+   "model": "iPhone 17e / iPhone 16e",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXJJM6R",
+   "brand": "Apple",
+   "model": "iPhone 16",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX851L1",
+   "brand": "Apple",
+   "model": "iPhone 15",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX19L8Q",
+   "brand": "Apple",
+   "model": "iPhone 14 / iPhone 13",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HDRBH126",
+   "brand": "Apple",
+   "model": "iPhone 12 / iPhone 12 Pro",
+   "price": 12.98
+  },
+  {
+   "asin": "B09K4QZXX2",
+   "brand": "Apple",
+   "model": "iPhone 12 Mini",
+   "price": 12.98
+  },
+  {
+   "asin": "B09D2ZP5V6",
+   "brand": "Apple",
+   "model": "iPhone 11",
+   "price": 12.98
+  },
+  {
    "asin": "B09XPN4VXW",
    "brand": "Apple",
    "model": "iPhone 11 Pro Max",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX3GBD4",
+   "brand": "Apple",
+   "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRWRL6PC",
+   "brand": "Apple",
+   "model": "iPhone SE (3rd/2nd Gen)/8/7/6/6S",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRX3P56F",
+   "brand": "Apple",
+   "model": "iPhone XR",
+   "price": 12.98
+  },
+  {
+   "asin": "B0HRXFSXY4",
+   "brand": "Samsung",
+   "model": "Galaxy A17 5G/A26 5G",
    "price": 12.98
   }
  ],
@@ -1933,7 +1987,7 @@ window.LISTINGS = {
    "asin": "B0FHJDQN66",
    "brand": "Apple",
    "model": "iPhone 17",
-   "price": 14.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJD3SWV",
@@ -2059,7 +2113,7 @@ window.LISTINGS = {
    "asin": "B0936DV9BX",
    "brand": "Apple",
    "model": "iPhone 11",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B0FBLG4N8V",
@@ -2095,7 +2149,7 @@ window.LISTINGS = {
    "asin": "B0FHJ9RCVJ",
    "brand": "Apple",
    "model": "iPhone Air",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B09H3V5JYY",
@@ -2125,7 +2179,7 @@ window.LISTINGS = {
    "asin": "B0GHTBL715",
    "brand": "Samsung",
    "model": "Galaxy S26",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0HGT8ZNNL",
@@ -2173,7 +2227,7 @@ window.LISTINGS = {
    "asin": "B0FKD7G1CG",
    "brand": "Samsung",
    "model": "Galaxy S23 Ultra",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0B4TB739F",
@@ -2200,22 +2254,10 @@ window.LISTINGS = {
    "price": 12.98
   },
   {
-   "asin": "B09L38SYV4",
-   "brand": "Samsung",
-   "model": "Galaxy S21 Ultra",
-   "price": 12.98
-  },
-  {
    "asin": "B0G3Z37PJH",
    "brand": "Samsung",
    "model": "Galaxy A17 5G/A26 5G",
    "price": 12.98
-  },
-  {
-   "asin": "B0HBGKTCZ5",
-   "brand": "Samsung",
-   "model": "Galaxy Z Flip 8",
-   "price": 24.98
   },
   {
    "asin": "B0GQD6J67F",
@@ -2302,6 +2344,12 @@ window.LISTINGS = {
    "brand": "Apple",
    "model": "iPhone 16 Pro Max",
    "price": 12.98
+  },
+  {
+   "asin": "B0DDQXH23M",
+   "brand": "Apple",
+   "model": "iPhone 15",
+   "price": 14.98
   },
   {
    "asin": "B0DDRCTXL8",
@@ -2409,13 +2457,13 @@ window.LISTINGS = {
    "asin": "B0973LDRJQ",
    "brand": "Apple",
    "model": "iPhone 8 Plus/7 Plus/6S Plus/6 Plus",
-   "price": 13.98
+   "price": 12.98
   },
   {
-   "asin": "B0FFL8WXF3",
+   "asin": "B08TMFJVH1",
    "brand": "Apple",
-   "model": "iPhone 5/5S/SE 1st Gen 2016",
-   "price": 12.98
+   "model": "iPod Touch (7th/6th Gen)",
+   "price": 13.98
   },
   {
    "asin": "B09CG2N6M6",
@@ -2427,7 +2475,7 @@ window.LISTINGS = {
    "asin": "B0FHJD6ST5",
    "brand": "Apple",
    "model": "iPhone Air",
-   "price": 9.98
+   "price": 12.98
   },
   {
    "asin": "B0FHJCT8FW",
@@ -2463,13 +2511,13 @@ window.LISTINGS = {
    "asin": "B0HGT9FFN7",
    "brand": "Samsung",
    "model": "Galaxy S26 FE/S25 FE",
-   "price": 13.98
+   "price": 12.98
   },
   {
    "asin": "B0HDQVQ4XR",
    "brand": "Samsung",
    "model": "Galaxy S25 Edge",
-   "price": 9.98
+   "price": 6.98
   },
   {
    "asin": "B0FWGR6JYS",
@@ -2590,12 +2638,6 @@ window.LISTINGS = {
    "brand": "Google Pixel",
    "model": "Pixel 7a",
    "price": 9.98
-  },
-  {
-   "asin": "B08TMFJVH1",
-   "brand": "Apple",
-   "model": "iPod Touch (7th/6th Gen)",
-   "price": 13.98
   }
  ]
 };
