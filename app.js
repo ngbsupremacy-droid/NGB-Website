@@ -250,7 +250,7 @@
   function comingSoon() {
     var list = PRODUCTS.filter(function (p) { return p.soon; });
     if (!list.length) return "";
-    return '<section class="section split reveal">' + head("New colors", "Coming soon.", plural(list.length, "new color") + " on the way to our Amazon store.") +
+    return '<section class="section split reveal">' + head(list.length === 1 ? "New color" : "New colors", "Coming soon.", plural(list.length, "new color") + " on the way to our Amazon store.") +
       '<div class="grid three">' + list.map(card).join("") + "</div></section>";
   }
   /* 怎么买：三步 */
@@ -268,7 +268,7 @@
       "<p>That's why every case holds its own little world of hearts and glitter that never settles the same way twice, wrapped in cushioned corners and raised edges so it's ready for real life.</p></div>" +
       '<dl class="stats"><div><dt>' + LIVE.length + "</dt><dd>colors to choose from</dd></div>" +
       "<div><dt>" + ALL_MODELS.length + "</dt><dd>phone models covered</dd></div>" +
-      (soonCount ? "<div><dt>" + soonCount + "</dt><dd>new colors on the way</dd></div>" : "") +
+      (soonCount ? "<div><dt>" + soonCount + "</dt><dd>new color" + (soonCount === 1 ? "" : "s") + " on the way</dd></div>" : "") +
       "<div><dt>3</dt><dd>extras in most boxes</dd></div></dl></section>";
   }
   /* 常见问题：只写确定的事实 */
@@ -279,8 +279,16 @@
     ["What comes in the box?", "Most cases come with a screen protector, a cat-ear ring holder and a wrist strap. The Amazon listing for your phone model shows exactly what is included."],
     ["How does the case protect my phone?", "The corners are cushioned for everyday bumps, and the edges are raised around the screen and camera, so they sit off the table when your phone is lying down."],
     ["Will the photos match my phone?", "Some photos show a different phone model than yours. The case you receive is made for the model you choose, with the right camera cutout and buttons."],
-    ["When will the new colors be available?", "Cherry Red, Sierra Blue and Yellow & Aqua are on their way to our Amazon store. They will show a Buy on Amazon button here as soon as they are listed."],
   ];
+  /* 还有即将上架的颜色时，自动加一条说明（颜色名来自 products.js） */
+  (function () {
+    var names = PRODUCTS.filter(function (p) { return p.soon; }).map(function (p) { return esc(p.name); });
+    if (!names.length) return;
+    var one = names.length === 1, last = names.pop();
+    FAQ.push([one ? "When will " + last + " be available?" : "When will the new colors be available?",
+      (one ? last + " is" : names.join(", ") + " and " + last + " are") + " on " + (one ? "its" : "their") + " way to our Amazon store. " +
+      (one ? "It" : "They") + " will show a Buy on Amazon button here as soon as " + (one ? "it is" : "they are") + " listed."]);
+  })();
   function faq() {
     return '<section class="section split reveal" id="faq">' + head("Good to know", "Questions, answered.") + '<div class="faq">' +
       FAQ.map(function (q) { return "<details><summary>" + q[0] + "</summary><p>" + q[1] + "</p></details>"; }).join("") + "</div></section>";
